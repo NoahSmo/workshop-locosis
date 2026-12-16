@@ -7,6 +7,32 @@ export function availability(available: boolean | null | undefined, availableFro
   if (from.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }) <= now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })) {
     return { free: true, label: 'Disponible' }
   }
-  const day = from.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
-  return { free: false, label: `Disponible à partir du ${day}` }
+  return { free: false, label: `Disponible à partir du ${day(availableFrom)}` }
+}
+
+const UNITS: Record<string, [string, string]> = { days: ['jour', 'jours'], weeks: ['semaine', 'semaines'], months: ['mois', 'mois'] }
+const day = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
+
+/** Mois de réalisation, ex. « mars 2026 ». */
+export function madeOnLabel(madeOn: string | null | undefined) {
+  return madeOn ? new Date(madeOn).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }) : null
+}
+
+/** Temps de réalisation saisi dans l'admin : une durée (« 3 semaines ») ou une période (« du 2 février 2026 au 20 mars 2026 »). */
+export function makingTimeLabel(c: {
+  makingMode?: string | null
+  makingAmount?: number | null
+  makingUnit?: string | null
+  makingStart?: string | null
+  makingEnd?: string | null
+}) {
+  if (c.makingMode === 'duration' && c.makingAmount && c.makingUnit && UNITS[c.makingUnit]) {
+    return `${c.makingAmount} ${UNITS[c.makingUnit][c.makingAmount > 1 ? 1 : 0]}`
+  }
+  if (c.makingMode === 'period') {
+    if (c.makingStart && c.makingEnd) return `Du ${day(c.makingStart)} au ${day(c.makingEnd)}`
+    if (c.makingStart) return `Depuis le ${day(c.makingStart)}`
+    if (c.makingEnd) return `Jusqu'au ${day(c.makingEnd)}`
+  }
+  return null
 }

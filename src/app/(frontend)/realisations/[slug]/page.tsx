@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { getPayloadClient, mediaUrl } from '@/lib/data'
-import { Flourish, Illustration, LilySpray, Panel } from '@/components/ornaments'
+import { Flourish, Illustration, Panel, Spray, sprayFor } from '@/components/ornaments'
 
 const CATS: Record<string, string> = { historique: 'Historique', fantasy: 'Fantasy', scene: 'Scène', cosplay: 'Cosplay', autre: 'Autre' }
 
@@ -36,8 +36,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </nav>
         <div className="detail">
           <div className="detail__visual">
-            <LilySpray className="detail__lily detail__lily--l" />
-            <LilySpray className="detail__lily detail__lily--r" flip />
+            <Spray kind={sprayFor(p.slug)} className="detail__spray detail__spray--l" />
+            <Spray kind={sprayFor(p.slug, 3)} className="detail__spray detail__spray--r" flip />
             <div className="detail__arch">
               {cover ? <Image src={cover} alt={typeof p.cover === 'object' ? p.cover.alt : p.title} fill priority sizes="(max-width:900px) 90vw, 520px" /> : <Illustration />}
             </div>
@@ -67,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </Panel>
       {p.gallery?.length ? (
-        <Panel className="page">
+        <Panel className="page" motif="ginkgo">
           <h2 className="title-orn center">Galerie</h2>
           <div className="gallery">
             {p.gallery.map((g) => {

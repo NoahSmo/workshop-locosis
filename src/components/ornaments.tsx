@@ -3,106 +3,71 @@
  * Couleurs pilotées par les classes CSS (.o-*), voir styles.css.
  */
 import type { ReactNode } from 'react'
+import { Bloom, Bud, Ginkgo, Leaf, SprayArt } from './flowers'
 
-const PETAL = 'M0 -2C17 -10 24 -32 10 -52C6 -58 2 -60 4 -64C-2 -62 -6 -58 -10 -52C-24 -32 -17 -10 0 -2Z'
-const SHADE = 'M0 -4C9 -12 12 -24 6 -34C2 -24 -4 -14 0 -4Z'
-const LEAF = 'M0 0C18 -30 16 -76 -6 -124C-26 -76 -20 -28 0 0Z'
-const BUD = 'M0 0C10 -10 11 -30 2 -52C-9 -30 -9 -10 0 0Z'
+export { Spray, sprayFor, SPRAY_KINDS, type SprayKind } from './flowers'
 
-type T = { x: number; y: number; s?: number; r?: number }
-const tf = ({ x, y, s = 1, r = 0 }: T) => `translate(${x} ${y}) rotate(${r}) scale(${s})`
+export type CornerMotif = 'acanthe' | 'ginkgo' | 'volute'
 
-export function Bloom(p: T) {
-  // Pétales arrière (décalés de 30°) puis pétales avant, pour une fleur pleine.
-  return (
-    <g transform={tf(p)}>
-      {[30, 90, 150, 210, 270, 330].map((a) => (
-        <g key={a} transform={`rotate(${a}) scale(0.9)`}>
-          <path d={PETAL} className="o-petal o-petal--back" />
-        </g>
-      ))}
-      {[0, 60, 120, 180, 240, 300].map((a) => (
-        <g key={a} transform={`rotate(${a})`}>
-          <path d={PETAL} className="o-petal" />
-          <path d={SHADE} className="o-shade" />
-          <path d="M0 -8Q3 -30 0 -50" className="o-vein" />
-        </g>
-      ))}
-      {[-54, -30, -8, 14, 36, 58].map((a) => (
-        <g key={a} transform={`rotate(${a})`}>
-          <path d="M0 0Q4 -16 0 -34" className="o-stamen" />
-          <ellipse cx="0" cy="-36" rx="2.4" ry="5" className="o-anther" />
-        </g>
-      ))}
-      <circle r="5" className="o-heart" />
-    </g>
-  )
-}
-
-export function Leaf(p: T) {
-  return (
-    <g transform={tf(p)}>
-      <path d={LEAF} className="o-leaf" />
-      <path d="M0 -4Q-2 -60 -4 -112" className="o-leafvein" />
-    </g>
-  )
-}
-
-export function Bud(p: T) {
-  return (
-    <g transform={tf(p)}>
-      <path d="M0 0V18" className="o-stem" />
-      <path d={BUD} className="o-petal" />
-      <path d="M0 -4Q2 -22 0 -40" className="o-vein" />
-    </g>
-  )
-}
-
-/** Gerbe de lys : tige, feuilles, trois fleurs, boutons. viewBox 0 0 220 320. */
-export function LilySpray({ className = '', flip = false }: { className?: string; flip?: boolean }) {
-  return (
-    <svg className={`lily-spray ${className}`} viewBox="0 0 220 320" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
-      <path d="M100 320C104 250 112 170 124 74M108 230C92 200 80 180 64 150M118 140C138 120 152 100 166 44M116 176C140 166 160 146 180 118" className="o-stem" />
-      <Leaf x={100} y={318} r={-34} s={1.1} />
-      <Leaf x={104} y={316} r={24} s={1} />
-      <Leaf x={106} y={300} r={-66} s={0.8} />
-      <Leaf x={110} y={290} r={56} s={0.72} />
-      <Leaf x={116} y={176} r={-12} s={0.5} />
-      <Bud x={166} y={46} r={18} s={0.95} />
-      <Bud x={180} y={120} r={48} s={0.8} />
-      <Bud x={64} y={152} r={-40} s={0.75} />
-      <Bloom x={124} y={74} s={1.05} r={-8} />
-      <Bloom x={66} y={200} s={0.82} r={-34} />
-    </svg>
-  )
-}
-
-/** Volute d'angle à feuilles d'acanthe. Les autres coins sont des miroirs CSS. */
-function Corner({ pos }: { pos: 'tl' | 'tr' | 'bl' | 'br' }) {
-  return (
-    <svg className={`corner corner--${pos}`} viewBox="0 0 140 140" aria-hidden="true">
-      <path d="M4 136C4 70 22 24 136 4" className="o-line" />
-      <path d="M12 136C12 78 30 36 136 12" className="o-line o-thin" />
+const CORNERS: Record<CornerMotif, ReactNode> = {
+  // Feuilles d'acanthe dorées et double volute.
+  acanthe: (
+    <>
       <path d="M4 92c30 2 46-20 36-36-9-14-30-8-26 6 3 10 16 9 16 1" className="o-line" />
       <path d="M92 4c2 30-20 46-36 36-14-9-8-30 6-26 10 3 9 16 1 16" className="o-line" />
       <path d="M40 40c26 2 40 20 38 46-18-8-34-24-38-46z" className="o-gild" />
       <path d="M40 40c-2 26 14 40 38 46" className="o-line o-thin" />
       <path d="M58 30c18-8 36-2 44 12-16 4-32 0-44-12zM30 58c-8 18-2 36 12 44 4-16 0-32-12-44z" className="o-gild" />
       <circle cx="40" cy="40" r="3" className="o-dot" />
+    </>
+  ),
+  // Trois feuilles de ginkgo posées sur le filet.
+  ginkgo: (
+    <>
+      <path d="M4 104c18-2 26 10 20 20-5 7-15 4-13-3" className="o-line" />
+      <path d="M104 4c-2 18 10 26 20 20 7-5 4-15-3-13" className="o-line" />
+      <Ginkgo x={27} y={53} r={135} s={0.5} />
+      <Ginkgo x={11} y={82} r={112} s={0.36} />
+      <Ginkgo x={57} y={29} r={158} s={0.36} />
+      <circle cx="27" cy="53" r="2.6" className="o-dot" />
+    </>
+  ),
+  // Coup de fouet enroulé et grappe de baies.
+  volute: (
+    <>
+      <path d="M4 112C44 110 64 86 62 58c-1-18-18-26-28-17-8 8-2 20 7 17" className="o-line" />
+      <path d="M112 4C110 36 94 54 70 60" className="o-line o-thin" />
+      <path d="M62 58c12-14 30-16 42-10-10 12-26 16-42 10z" className="o-gild" />
+      <path d="M58 62c-14 12-16 30-10 42 12-10 16-26 10-42z" className="o-gild" />
+      <circle cx="74" cy="72" r="4.2" className="o-berry" />
+      <circle cx="83" cy="66" r="3.2" className="o-berry" />
+      <circle cx="68" cy="82" r="3.2" className="o-berry" />
+      <circle cx="80" cy="78" r="2.4" className="o-berry" />
+    </>
+  ),
+}
+
+/** Ornement d'angle sur double filet. Les autres coins sont des miroirs CSS. */
+function Corner({ pos, motif }: { pos: 'tl' | 'tr' | 'bl' | 'br'; motif: CornerMotif }) {
+  return (
+    <svg className={`corner corner--${pos}`} viewBox="0 0 140 140" aria-hidden="true">
+      <path d="M4 136C4 70 22 24 136 4" className="o-line" />
+      <path d="M12 136C12 78 30 36 136 12" className="o-line o-thin" />
+      {CORNERS[motif]}
     </svg>
   )
 }
 
-/** Panneau encadré : double filet doré, angles à volutes. */
-export function Panel({ children, className = '', as: Tag = 'section', corners = true }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'article'; corners?: boolean }) {
+/** Panneau encadré : double filet doré, angles ornés (acanthe, ginkgo ou volute). */
+export function Panel({ children, className = '', as: Tag = 'section', corners = true, motif = 'acanthe' }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'article'; corners?: boolean; motif?: CornerMotif }) {
   return (
     <Tag className={`panel ${className}`}>
       {corners && (
         <>
-          <Corner pos="tl" />
-          <Corner pos="tr" />
-          <Corner pos="bl" />
-          <Corner pos="br" />
+          <Corner pos="tl" motif={motif} />
+          <Corner pos="tr" motif={motif} />
+          <Corner pos="bl" motif={motif} />
+          <Corner pos="br" motif={motif} />
         </>
       )}
       {children}
@@ -167,75 +132,52 @@ export function Illustration({ className = '' }: { className?: string }) {
   )
 }
 
-/** Ligne en coup de fouet qui part du haut du cadre et s'enroule autour du médaillon. viewBox 0 0 500 500. */
+/** Médaillon cerclé : coup de fouet doré sur l'arc haut-gauche, lys et iris au pied. viewBox 0 0 500 500. */
 export function MedallionDecor() {
   return (
     <svg className="medallion-decor" viewBox="0 0 500 500" aria-hidden="true">
       <circle cx="250" cy="250" r="244" className="o-line" />
       <circle cx="250" cy="250" r="254" className="o-line o-thin" />
-      <path d="M-560 -80C-420 -80 -330 -150 -200 -110-80 -74-60 30 40 30c70 0 110-30 150-34" className="o-line whip" pathLength={1} />
-      <path d="M-200 -110c30 14 46 40 40 70-26-14-40-38-40-70z" className="o-gild" />
-      <path d="M-60 16c-16 2-26-10-20-20 6-8 18-4 16 4" className="o-line" />
+      <path d="M262 -14A266 266 0 0 0 -14 262c-2 30 18 48 36 40 14-7 10-28-4-26-8 1-10 10-4 13" className="o-line whip" pathLength={1} />
+      <path d="M262 -14c20-14 44-14 60-2-18 12-42 12-60 2z" className="o-gild" />
+      <circle cx="262" cy="-14" r="3.4" className="o-dot" />
       <path d="M440 330C470 260 470 160 430 90M455 230c18-10 30-24 36-44" className="o-stem" />
       <Leaf x={470} y={300} r={-6} s={0.8} />
       <Bud x={430} y={92} r={-24} s={0.8} />
       <Bud x={490} y={186} r={30} s={0.6} />
-      <g transform="translate(330 300) scale(1.05)">
-        <path d="M100 320C104 250 112 170 124 74M118 140C138 120 152 100 162 50M108 230C92 200 80 180 70 150" className="o-stem" />
-        <Leaf x={100} y={318} r={-40} s={1.05} />
-        <Leaf x={104} y={316} r={24} s={0.85} />
-        <Leaf x={106} y={300} r={-78} s={0.8} />
-        <Bud x={162} y={52} r={18} s={0.9} />
-        <Bud x={70} y={150} r={-40} s={0.7} />
-        <Bloom x={124} y={74} s={1} r={-8} />
-        <Bloom x={60} y={200} s={0.75} r={-30} />
-      </g>
-      <g transform="translate(-60 360) scale(0.7)">
-        <path d="M100 320C104 250 112 170 124 74M108 230C92 200 80 180 70 150" className="o-stem" />
-        <Leaf x={100} y={318} r={-30} />
-        <Leaf x={104} y={316} r={34} s={0.8} />
-        <Bud x={70} y={150} r={-40} s={0.8} />
-        <Bloom x={124} y={74} s={0.9} />
-      </g>
+      <SprayArt kind="lys" x={330} y={300} s={1.05} />
+      <SprayArt kind="iris" x={-70} y={318} s={0.74} />
     </svg>
   )
 }
 
-/** Liane de lys le long du bord gauche du panneau d'accueil. viewBox 0 0 120 600. */
+/** Liane de ginkgo le long du bord gauche du panneau d'accueil. viewBox 0 0 120 600. */
 export function SideVine({ className = '' }: { className?: string }) {
   return (
     <svg className={`side-vine ${className}`} viewBox="0 0 120 600" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
       <path d="M30 600C20 480 50 380 34 260S40 80 60 20M36 420c20-20 40-30 58-60M30 300c-14-20-18-50-10-80" className="o-stem" />
       <Leaf x={30} y={598} r={20} s={0.9} />
       <Leaf x={34} y={560} r={-30} s={0.7} />
-      <Leaf x={36} y={420} r={50} s={0.6} />
-      <Bud x={60} y={22} r={10} s={0.8} />
-      <Bud x={20} y={222} r={-14} s={0.7} />
-      <Bloom x={94} y={360} s={0.62} r={20} />
-      <Bloom x={40} y={150} s={0.55} r={-10} />
+      <Ginkgo x={94} y={362} r={40} s={0.85} />
+      <Ginkgo x={60} y={392} r={-20} s={0.6} />
+      <Ginkgo x={20} y={222} r={-30} s={0.7} />
+      <Ginkgo x={38} y={160} r={30} s={0.65} />
+      <Ginkgo x={60} y={22} r={10} s={0.75} />
+      <Ginkgo x={46} y={84} r={-36} s={0.55} />
+      <circle cx="40" cy="300" r="4" className="o-seed" />
+      <circle cx="47" cy="306" r="3.2" className="o-seed" />
     </svg>
   )
 }
 
-/** Grande goutte sauge avec bouquet, pour la section savoir-faire. viewBox 0 0 400 440. */
+/** Grande goutte sauge avec bouquet d'iris, pour la section savoir-faire. viewBox 0 0 400 440. */
 export function Teardrop() {
   return (
     <svg className="teardrop" viewBox="0 0 400 440" aria-hidden="true">
       <path d="M200 430C90 430 10 350 10 240 10 130 90 60 200 40c70-14 130-14 190-34-20 60-24 110-10 170 20 90 2 160-40 200-40 36-90 54-140 54z" className="o-bg" />
       <path d="M200 430C90 430 10 350 10 240 10 130 90 60 200 40c70-14 130-14 190-34-20 60-24 110-10 170 20 90 2 160-40 200-40 36-90 54-140 54z" className="o-line" />
       <path d="M200 440C84 440 0 356 0 240 0 122 84 50 198 30c72-12 128-14 196-30" className="o-line o-thin" />
-      <path d="M0 440C80 360 60 270 140 180S340 90 400 10" className="o-wash" />
-      <g transform="translate(40 120) scale(1.05)">
-        <path d="M100 320C104 250 112 170 124 74M108 230C92 200 80 180 70 150M118 140C138 120 152 100 162 50M116 170C140 160 160 140 176 120" className="o-stem" />
-        <Leaf x={100} y={318} r={-28} s={1.05} />
-        <Leaf x={104} y={316} r={20} s={0.9} />
-        <Leaf x={106} y={300} r={-62} s={0.7} />
-        <Bud x={162} y={52} r={18} s={0.9} />
-        <Bud x={176} y={122} r={48} s={0.8} />
-        <Bloom x={124} y={74} s={1.15} r={-8} />
-        <Bloom x={64} y={196} s={0.9} r={-34} />
-        <Bloom x={180} y={210} s={0.62} r={24} />
-      </g>
+      <SprayArt kind="iris" x={48} y={96} s={1.08} />
     </svg>
   )
 }

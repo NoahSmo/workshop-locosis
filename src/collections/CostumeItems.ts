@@ -43,6 +43,51 @@ export const CostumeItems: CollectionConfig = {
       { label: 'Bon', value: 'bon' },
       { label: 'Usé (patiné)', value: 'use' },
     ] },
+    {
+      name: 'madeOn',
+      type: 'date',
+      label: 'Date de réalisation',
+      admin: { date: { pickerAppearance: 'monthOnly', displayFormat: 'MM/yyyy' }, description: 'Mois de fin de confection, affiché sur le site.' },
+    },
+    {
+      name: 'makingMode',
+      type: 'radio',
+      label: 'Temps de réalisation',
+      options: [
+        { label: 'Non renseigné', value: 'none' },
+        { label: 'Durée', value: 'duration' },
+        { label: 'Période', value: 'period' },
+      ],
+      defaultValue: 'none',
+      admin: { layout: 'horizontal' },
+    },
+    {
+      type: 'row',
+      admin: { condition: (data) => data?.makingMode === 'duration' },
+      fields: [
+        { name: 'makingAmount', type: 'number', label: 'Durée', min: 1, admin: { width: '50%' } },
+        { name: 'makingUnit', type: 'select', label: 'Unité', defaultValue: 'weeks', admin: { width: '50%' }, options: [
+          { label: 'Jours', value: 'days' },
+          { label: 'Semaines', value: 'weeks' },
+          { label: 'Mois', value: 'months' },
+        ] },
+      ],
+    },
+    {
+      type: 'row',
+      admin: { condition: (data) => data?.makingMode === 'period' },
+      fields: [
+        { name: 'makingStart', type: 'date', label: 'Du', admin: { width: '50%', date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } } },
+        {
+          name: 'makingEnd',
+          type: 'date',
+          label: 'Au',
+          validate: (value: unknown, { siblingData }: { siblingData: { makingStart?: string | null } }) =>
+            !value || !siblingData.makingStart || new Date(value as string) >= new Date(siblingData.makingStart) || 'La date de fin doit suivre la date de début.',
+          admin: { width: '50%', date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
+        },
+      ],
+    },
     { name: 'pricePerDay', type: 'number', label: 'Prix / jour (€)' },
     { name: 'deposit', type: 'number', label: 'Caution (€)' },
     { name: 'description', type: 'textarea', label: 'Description' },

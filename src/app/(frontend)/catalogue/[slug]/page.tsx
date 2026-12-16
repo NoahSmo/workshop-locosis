@@ -3,8 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayloadClient, getSettings, mediaUrl } from '@/lib/data'
-import { Flourish, Illustration, LilySpray, Panel } from '@/components/ornaments'
-import { availability } from '@/lib/availability'
+import { Flourish, Illustration, Panel, Spray, sprayFor } from '@/components/ornaments'
+import { availability, madeOnLabel, makingTimeLabel } from '@/lib/availability'
 
 const CONDITION: Record<string, string> = { excellent: 'Excellent', bon: 'Bon', use: 'Usé (patiné)' }
 
@@ -30,6 +30,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ['Époque', c.era],
     ['Taille', c.size],
     ['État', c.condition && CONDITION[c.condition]],
+    ['Réalisé en', madeOnLabel(c.madeOn)],
+    ['Temps de réalisation', makingTimeLabel(c)],
     ['Prix par jour', c.pricePerDay != null && `${c.pricePerDay} €`],
     ['Caution', c.deposit != null && `${c.deposit} €`],
     ['Disponibilité', a.label],
@@ -42,8 +44,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </nav>
       <div className="detail">
         <div className="detail__visual">
-          <LilySpray className="detail__lily detail__lily--l" />
-          <LilySpray className="detail__lily detail__lily--r" flip />
+          <Spray kind={sprayFor(c.slug)} className="detail__spray detail__spray--l" />
+          <Spray kind={sprayFor(c.slug, 3)} className="detail__spray detail__spray--r" flip />
           <div className="detail__arch">{photos[0] ? <Image src={photos[0]} alt={c.name} fill priority sizes="(max-width:900px) 90vw, 520px" /> : <Illustration />}</div>
         </div>
         <div className="detail__text">

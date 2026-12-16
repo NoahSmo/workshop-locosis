@@ -30,8 +30,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
       )}
       {projects.length ? (
         <div className="cards">
-          {projects.map((p) => (
-            <ArchCard key={p.id} href={`/realisations/${p.slug}`} title={p.title} image={p.cover} caption={[p.era, p.year].filter(Boolean).join(', ')} />
+          {projects.map((p, i) => (
+            <ArchCard key={p.id} index={i} href={`/realisations/${p.slug}`} title={p.title} image={p.cover} caption={[p.era, p.year].filter(Boolean).join(', ')} />
           ))}
         </div>
       ) : (

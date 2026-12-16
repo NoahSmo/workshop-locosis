@@ -59,12 +59,12 @@ export default async function HomePage() {
         )}
       </Panel>
 
-      <Panel className="showcase">
+      <Panel className="showcase" motif="volute">
         <h2 className="sr-only">Réalisations à la une</h2>
         {featured.length ? (
           <div className="cards">
-            {featured.map((p) => (
-              <ArchCard key={p.id} href={`/realisations/${p.slug}`} title={p.title} image={p.cover} caption={[p.era, p.year].filter(Boolean).join(', ')} />
+            {featured.map((p, i) => (
+              <ArchCard key={p.id} index={i} href={`/realisations/${p.slug}`} title={p.title} image={p.cover} caption={[p.era, p.year].filter(Boolean).join(', ')} />
             ))}
           </div>
         ) : (
@@ -72,7 +72,7 @@ export default async function HomePage() {
         )}
       </Panel>
 
-      <Panel className="craft">
+      <Panel className="craft" motif="ginkgo">
         <Teardrop />
         <div className="craft__body">
           <h2 className="title-orn">Une commande, pas à pas</h2>

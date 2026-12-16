@@ -13,17 +13,18 @@ export default async function Page() {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({ collection: 'costume-items', where: { published: { equals: true } }, limit: 100, depth: 1 })
   return (
-    <Panel className="panel--top page">
+    <Panel className="panel--top page" motif="volute">
       <header className="page__head">
         <h1>Costumes à louer</h1>
         <Flourish />
       </header>
       <div className="cards">
-        {docs.map((c) => {
+        {docs.map((c, i) => {
           const a = availability(c.available, c.availableFrom)
           return (
             <ArchCard
               key={c.id}
+              index={i}
               href={`/catalogue/${c.slug}`}
               title={c.name}
               image={Array.isArray(c.photos) ? c.photos[0] : null}

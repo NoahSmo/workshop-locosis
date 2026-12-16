@@ -11,7 +11,7 @@ export default async function Page() {
   const s = await getSettings()
   const img = mediaUrl(s.aboutImage, 'large')
   return (
-    <Panel className="panel--top page">
+    <Panel className="panel--top page" motif="ginkgo">
       <div className="about">
         <div className="about__text">
           <h1>L'atelier</h1>
@@ -21,7 +21,7 @@ export default async function Page() {
           </div>
           <p><Link href="/commande" className="btn">Proposer un projet</Link></p>
         </div>
-        <div className="hero__visual about__visual">
+        <div className="about__visual">
           <MedallionDecor />
           <div className="medallion">{img ? <Image src={img} alt="" fill sizes="(max-width:900px) 80vw, 440px" /> : <Illustration />}</div>
         </div>

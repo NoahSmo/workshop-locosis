@@ -290,6 +290,15 @@ export interface CostumeItem {
   era?: string | null;
   size?: string | null;
   condition?: ('excellent' | 'bon' | 'use') | null;
+  /**
+   * Mois de fin de confection, affiché sur le site.
+   */
+  madeOn?: string | null;
+  makingMode?: ('none' | 'duration' | 'period') | null;
+  makingAmount?: number | null;
+  makingUnit?: ('days' | 'weeks' | 'months') | null;
+  makingStart?: string | null;
+  makingEnd?: string | null;
   pricePerDay?: number | null;
   deposit?: number | null;
   description?: string | null;
@@ -488,6 +497,12 @@ export interface CostumeItemsSelect<T extends boolean = true> {
   era?: T;
   size?: T;
   condition?: T;
+  madeOn?: T;
+  makingMode?: T;
+  makingAmount?: T;
+  makingUnit?: T;
+  makingStart?: T;
+  makingEnd?: T;
   pricePerDay?: T;
   deposit?: T;
   description?: T;
