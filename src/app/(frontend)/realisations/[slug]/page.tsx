@@ -67,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </Panel>
       {p.gallery?.length ? (
-        <Panel className="page" motif="ginkgo">
+        <Panel className="page">
           <h2 className="title-orn center">Galerie</h2>
           <div className="gallery">
             {p.gallery.map((g) => {

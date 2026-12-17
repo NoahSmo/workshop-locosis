@@ -11,7 +11,7 @@ export default async function Page() {
   const s = await getSettings()
   const img = mediaUrl(s.aboutImage, 'large')
   return (
-    <Panel className="panel--top page" motif="ginkgo">
+    <Panel className="panel--top page">
       <div className="about">
         <div className="about__text">
           <h1>L'atelier</h1>

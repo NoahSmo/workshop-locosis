@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: 'Proposer un projet' }
 export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string; email?: string }> }) {
   const { type, email } = await searchParams
   return (
-    <Panel className="panel--top page" motif="volute">
+    <Panel className="panel--top page">
       <header className="page__head">
         <h1>Proposer un projet</h1>
         <Flourish />

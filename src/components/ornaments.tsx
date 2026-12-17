@@ -1,78 +1,52 @@
 /**
- * Ornements art nouveau dessinés en SVG : lys, volutes, médaillons, icônes.
+ * Ornements art nouveau dessinés en SVG : lys, volutes, médaillons, emblèmes.
  * Couleurs pilotées par les classes CSS (.o-*), voir styles.css.
  */
 import type { ReactNode } from 'react'
-import { Bloom, Bud, Ginkgo, Leaf, SprayArt } from './flowers'
+import { Bloom, Bud, Leaf, SprayArt } from './flowers'
 
 export { Spray, sprayFor, SPRAY_KINDS, type SprayKind } from './flowers'
 
-export type CornerMotif = 'acanthe' | 'ginkgo' | 'volute'
-
-const CORNERS: Record<CornerMotif, ReactNode> = {
-  // Feuilles d'acanthe dorées et double volute.
-  acanthe: (
-    <>
-      <path d="M4 92c30 2 46-20 36-36-9-14-30-8-26 6 3 10 16 9 16 1" className="o-line" />
-      <path d="M92 4c2 30-20 46-36 36-14-9-8-30 6-26 10 3 9 16 1 16" className="o-line" />
-      <path d="M40 40c26 2 40 20 38 46-18-8-34-24-38-46z" className="o-gild" />
-      <path d="M40 40c-2 26 14 40 38 46" className="o-line o-thin" />
-      <path d="M58 30c18-8 36-2 44 12-16 4-32 0-44-12zM30 58c-8 18-2 36 12 44 4-16 0-32-12-44z" className="o-gild" />
-      <circle cx="40" cy="40" r="3" className="o-dot" />
-    </>
-  ),
-  // Trois feuilles de ginkgo posées sur le filet.
-  ginkgo: (
-    <>
-      <path d="M4 104c18-2 26 10 20 20-5 7-15 4-13-3" className="o-line" />
-      <path d="M104 4c-2 18 10 26 20 20 7-5 4-15-3-13" className="o-line" />
-      <Ginkgo x={27} y={53} r={135} s={0.5} />
-      <Ginkgo x={11} y={82} r={112} s={0.36} />
-      <Ginkgo x={57} y={29} r={158} s={0.36} />
-      <circle cx="27" cy="53" r="2.6" className="o-dot" />
-    </>
-  ),
-  // Coup de fouet enroulé et grappe de baies.
-  volute: (
-    <>
-      <path d="M4 112C44 110 64 86 62 58c-1-18-18-26-28-17-8 8-2 20 7 17" className="o-line" />
-      <path d="M112 4C110 36 94 54 70 60" className="o-line o-thin" />
-      <path d="M62 58c12-14 30-16 42-10-10 12-26 16-42 10z" className="o-gild" />
-      <path d="M58 62c-14 12-16 30-10 42 12-10 16-26 10-42z" className="o-gild" />
-      <circle cx="74" cy="72" r="4.2" className="o-berry" />
-      <circle cx="83" cy="66" r="3.2" className="o-berry" />
-      <circle cx="68" cy="82" r="3.2" className="o-berry" />
-      <circle cx="80" cy="78" r="2.4" className="o-berry" />
-    </>
-  ),
-}
-
-/** Ornement d'angle sur double filet. Les autres coins sont des miroirs CSS. */
-function Corner({ pos, motif }: { pos: 'tl' | 'tr' | 'bl' | 'br'; motif: CornerMotif }) {
+/**
+ * Angle du cadre, viewBox 0 0 120 120 à l'échelle 1:1 : l'origine est le coin du filet intérieur.
+ * Le filet s'interrompt (masque CSS, --notch = 22px) et l'encoche concave le raccorde ;
+ * palmette d'acanthe sur la diagonale, vrilles parallèles aux filets, losange dans la marge.
+ */
+function Corner({ pos }: { pos: 'tl' | 'tr' | 'bl' | 'br' }) {
   return (
-    <svg className={`corner corner--${pos}`} viewBox="0 0 140 140" aria-hidden="true">
-      <path d="M4 136C4 70 22 24 136 4" className="o-line" />
-      <path d="M12 136C12 78 30 36 136 12" className="o-line o-thin" />
-      {CORNERS[motif]}
+    <svg className={`corner corner--${pos}`} viewBox="0 0 120 120" aria-hidden="true">
+      <g transform="translate(0.5 0.5)">
+        <path d="M22 0A22 22 0 0 1 0 22" className="o-rule" />
+        <path d="M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z" className="o-dot" />
+        <path d="M24 13C40 7 60 7 76 11c8 2 9.5 9.5 3.5 11-4.6 1.1-6.6-3.6-2.8-5.4" className="o-line o-thin" />
+        <path d="M13 24C7 40 7 60 11 76c2 8 9.5 9.5 11 3.5 1.1-4.6-3.6-6.6-5.4-2.8" className="o-line o-thin" />
+        <g transform="translate(10 10)">
+          <path d="M16 16C27 12 41 14 52 22 40 27 27 25 16 16Z" className="o-gild" />
+          <path d="M16 16C12 27 14 41 22 52 27 40 25 27 16 16Z" className="o-gild" />
+          <path d="M16 16C31 19 44 32 48 48 32 44 19 31 16 16Z" className="o-gild" />
+          <path d="M17 17L45 45" className="o-line o-thin" />
+          <circle cx="16" cy="16" r="2.6" className="o-dot" />
+        </g>
+      </g>
     </svg>
   )
 }
 
-/** Panneau encadré : double filet doré, angles ornés (acanthe, ginkgo ou volute). */
-export function Panel({ children, className = '', as: Tag = 'section', corners = true, motif = 'acanthe' }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'article'; corners?: boolean; motif?: CornerMotif }) {
+/** Angles ornés de la feuille de page (un seul cadre pour tout le contenu). */
+export function SheetCorners() {
   return (
-    <Tag className={`panel ${className}`}>
-      {corners && (
-        <>
-          <Corner pos="tl" motif={motif} />
-          <Corner pos="tr" motif={motif} />
-          <Corner pos="bl" motif={motif} />
-          <Corner pos="br" motif={motif} />
-        </>
-      )}
-      {children}
-    </Tag>
+    <>
+      <Corner pos="tl" />
+      <Corner pos="tr" />
+      <Corner pos="bl" />
+      <Corner pos="br" />
+    </>
   )
+}
+
+/** Section de la feuille ; les sections successives sont séparées par une frise (CSS). */
+export function Panel({ children, className = '', as: Tag = 'section' }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'article' }) {
+  return <Tag className={`panel ${className}`}>{children}</Tag>
 }
 
 /** Filet ornemental à nœuds, sous les titres. */
@@ -151,25 +125,6 @@ export function MedallionDecor() {
   )
 }
 
-/** Liane de ginkgo le long du bord gauche du panneau d'accueil. viewBox 0 0 120 600. */
-export function SideVine({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`side-vine ${className}`} viewBox="0 0 120 600" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
-      <path d="M30 600C20 480 50 380 34 260S40 80 60 20M36 420c20-20 40-30 58-60M30 300c-14-20-18-50-10-80" className="o-stem" />
-      <Leaf x={30} y={598} r={20} s={0.9} />
-      <Leaf x={34} y={560} r={-30} s={0.7} />
-      <Ginkgo x={94} y={362} r={40} s={0.85} />
-      <Ginkgo x={60} y={392} r={-20} s={0.6} />
-      <Ginkgo x={20} y={222} r={-30} s={0.7} />
-      <Ginkgo x={38} y={160} r={30} s={0.65} />
-      <Ginkgo x={60} y={22} r={10} s={0.75} />
-      <Ginkgo x={46} y={84} r={-36} s={0.55} />
-      <circle cx="40" cy="300" r="4" className="o-seed" />
-      <circle cx="47" cy="306" r="3.2" className="o-seed" />
-    </svg>
-  )
-}
-
 /** Grande goutte sauge avec bouquet d'iris, pour la section savoir-faire. viewBox 0 0 400 440. */
 export function Teardrop() {
   return (
@@ -182,73 +137,70 @@ export function Teardrop() {
   )
 }
 
-/* Icônes au trait, grille 48×48, marge de 6, trait unique (.o-icon) ; .o-icon-dot = point plein. */
-const ICONS: Record<string, ReactNode> = {
-  // Crayon posé en diagonale, qui trace une ligne.
-  croquis: (
-    <>
-      <g transform="rotate(-45 24 24)">
-        <path d="M36 20H14l-6 4 6 4h22zM14 20v8M31 20v8M36 20h1.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H36" />
-      </g>
-      <path d="M12 39c4 2.5 7-1.5 11 0s7 2 12-1" />
-    </>
-  ),
-  // Ciseaux de tailleur ouverts, anneaux en bas.
-  ciseaux: (
-    <>
-      <circle cx="15" cy="36" r="5" />
-      <circle cx="33" cy="36" r="5" />
-      <path d="M18.5 32.4L32 6M29.5 32.4L16 6" />
-      <circle cx="24" cy="21.6" r="1.2" className="o-icon-dot" />
-    </>
-  ),
-  // Aiguille et fil, comme dans le monogramme.
-  aiguille: (
-    <>
-      <path d="M8 40L33.4 12.6a2.6 2.6 0 0 1 3.8 3.6z" />
-      <path d="M34.2 15l1.2-1.3" />
-      <path d="M35.6 13.6c4.4 2.6 5.4 8.6 2.6 13.2-3 4.8-9.8 6.8-15 9.6-2.4 1.3-2.2 3.6.4 3.6" />
-    </>
-  ),
-  // Cintre.
-  cintre: (
-    <>
-      <path d="M20 12.5a4 4 0 1 1 6 3.4c-1.3.8-2 1.6-2 3.1v1.5" />
-      <path d="M24 20.5L7.4 32.3A2 2 0 0 0 8.6 36h30.8a2 2 0 0 0 1.2-3.7z" />
-    </>
-  ),
-  // Bobine de fil, brin libre.
+/* Coupon du nuancier, pivot en (0, 0), bord haut cranté (ciseaux cranteurs). */
+const SWATCH = 'M-10 4H10V-56l-2.5-4-2.5 4-2.5-4-2.5 4-2.5-4-2.5 4-2.5-4-2.5 4V4Z'
+
+/* Emblèmes illustrés des engagements (accueil), en couleurs pleines, viewBox 0 0 96 96. */
+const EMBLEMS = {
+  // Bobine de bois ; le fil file en coup de fouet jusqu'au chas de l'aiguille.
   bobine: (
     <>
-      <rect x="10" y="7" width="28" height="5" rx="2.5" />
-      <rect x="10" y="36" width="28" height="5" rx="2.5" />
-      <path d="M15 12v24M33 12v24M15 17l18 4M15 23l18 4M15 29l18 4" />
-      <path d="M33 31c4 0 7 2.5 7.5 5" />
+      <path d="M12 84c5-11 13-15 22-15-5 9-13 14-22 15z" className="e-leaf" />
+      <path d="M12 84c4-7 10-11 16-12" className="e-vein" />
+      <rect x="25" y="26" width="26" height="40" className="e-thread" />
+      <path d="M25 33q13-3 26 0M25 40q13-3 26 0M25 47q13-3 26 0M25 54q13-3 26 0M25 61q13-3 26 0" className="e-wind" />
+      <rect x="19" y="19" width="38" height="8" rx="2.5" className="e-wood" />
+      <rect x="19" y="65" width="38" height="8" rx="2.5" className="e-wood" />
+      <path d="M24 23h28M24 69h28" className="e-grain" />
+      <path d="M64 88L84.3 11.5a1.8 1.8 0 0 1 3.4 1z" className="e-needle" />
+      <ellipse cx="84.1" cy="18.7" rx="0.75" ry="2.8" transform="rotate(16 84.1 18.7)" className="e-eye" />
+      <path d="M51 42c13-4 21 10 11 16-7 4-12-4-6-8 8-6 22-16 28-31.3 5 4 8 11 5 18" className="e-strand" />
     </>
   ),
-  // Mètre ruban déroulé.
+  // Mètre ruban qui se déroule en volute depuis son boîtier.
   mesure: (
     <>
-      <circle cx="19" cy="21" r="12" />
-      <circle cx="19" cy="21" r="3.5" />
-      <path d="M29.4 27H42v6H19M34 27v3M38 27v3" />
+      <path d="M44 56C60 47 52 24 68 17c14-6 27 9 19 21-6 9-20 7-18-3" className="e-tape-edge" />
+      <path d="M44 56C60 47 52 24 68 17c14-6 27 9 19 21-6 9-20 7-18-3" className="e-tape-band" />
+      <path d="M44 56C60 47 52 24 68 17c14-6 27 9 19 21-6 9-20 7-18-3" className="e-tape-ticks" />
+      <circle cx="69" cy="35" r="3.6" className="e-bead" />
+      <circle cx="30" cy="66" r="20" className="e-case" />
+      <circle cx="30" cy="66" r="14" className="e-caseline" />
+      <path d="M30 54.5c2.5 4 2.5 7 0 11.5-2.5-4.5-2.5-7.5 0-11.5zM18.5 66c4-2.5 7-2.5 11.5 0-4.5 2.5-7.5 2.5-11.5 0zM41.5 66c-4 2.5-7 2.5-11.5 0 4.5-2.5 7.5-2.5 11.5 0zM30 77.5c-2.5-4-2.5-7 0-11.5 2.5 4.5 2.5 7.5 0 11.5z" className="e-petal" />
+      <circle cx="30" cy="66" r="3" className="e-bead" />
     </>
   ),
-  // Pile de coupons pliés, piqûre sur chacun.
+  // Nuancier en éventail : rayure, semis de pois, fleurettes, réunis par un rivet.
   tissu: (
     <>
-      <rect x="13" y="10" width="22" height="9" rx="2.5" />
-      <rect x="10" y="19" width="28" height="9.5" rx="2.5" />
-      <rect x="7" y="28.5" width="34" height="10" rx="2.5" />
-      <path d="M17 14.5h14M14 23.75h20M11 33.5h26" className="o-icon-stitch" />
+      <g transform="translate(24 80) rotate(4)">
+        <path d={SWATCH} className="e-fab e-fab--ochre" />
+        <path d="M-5 -54V2M0 -54V2M5 -54V2" className="e-pattern e-pattern--ochre" />
+      </g>
+      <g transform="translate(24 80) rotate(29)">
+        <path d={SWATCH} className="e-fab e-fab--sage" />
+        {[-48, -38, -28, -18, -8].map((y) => [-5, 0, 5].map((x) => <circle key={`${x}${y}`} cx={x} cy={y + (x === 0 ? 5 : 0)} r="1.3" className="e-dot e-dot--sage" />))}
+      </g>
+      <g transform="translate(24 80) rotate(54)">
+        <path d={SWATCH} className="e-fab e-fab--mauve" />
+        {[-44, -26, -8].map((y) => (
+          <g key={y} transform={`translate(0 ${y})`}>
+            <path d="M0-5c2 2 2 3 0 5-2-2-2-3 0-5zM0 5c-2-2-2-3 0-5 2 2 2 3 0 5zM-5 0c2-2 3-2 5 0-2 2-3 2-5 0zM5 0c-2 2-3 2-5 0 2-2 3-2 5 0z" className="e-floret" />
+            <circle r="1.1" className="e-bead" />
+          </g>
+        ))}
+        <path d="M-7 1V-52M7 1V-52" className="e-stitch" />
+      </g>
+      <circle cx="24" cy="80" r="5.5" className="e-bead" />
+      <circle cx="24" cy="80" r="1.8" className="e-rivet" />
     </>
   ),
 }
 
-export function Icon({ name, className = '' }: { name: keyof typeof ICONS | string; className?: string }) {
+export function Emblem({ name }: { name: keyof typeof EMBLEMS }) {
   return (
-    <svg className={`icon ${className}`} viewBox="0 0 48 48" aria-hidden="true">
-      <g className="o-icon">{ICONS[name]}</g>
+    <svg className="emblem" viewBox="0 0 96 96" aria-hidden="true">
+      {EMBLEMS[name]}
     </svg>
   )
 }

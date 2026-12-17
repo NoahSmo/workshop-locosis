@@ -3,7 +3,7 @@ import { Flourish, Panel, Spray } from '@/components/ornaments'
 
 export default function NotFound() {
   return (
-    <Panel className="panel--top page lost" motif="volute">
+    <Panel className="panel--top page lost">
       <Spray kind="chardon" className="lost__spray" />
       <header className="page__head">
         <p className="lost__code">404</p>

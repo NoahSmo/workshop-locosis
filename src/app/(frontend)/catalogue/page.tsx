@@ -13,7 +13,7 @@ export default async function Page() {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({ collection: 'costume-items', where: { published: { equals: true } }, limit: 100, depth: 1 })
   return (
-    <Panel className="panel--top page" motif="volute">
+    <Panel className="panel--top page">
       <header className="page__head">
         <h1>Costumes à louer</h1>
         <Flourish />
