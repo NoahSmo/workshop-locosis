@@ -56,7 +56,9 @@ dc run --rm -e ADMIN_EMAIL=moi@exemple.fr   -e ADMIN_NAME="Noah"   migrate pnpm 
 ### Mise à jour
 
 ```sh
-git pull && dc up -d --build
+make update                   # git pull + rebuild + relance, puis nettoyage des anciennes images
+make logs                     # suivre les logs de l'app
+make ps                       # état des conteneurs
 ```
 
 ### Sauvegardes
