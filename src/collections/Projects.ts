@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdmin } from '../lib/access'
 import { slugFrom } from '../lib/slug'
+import { makingTimeFields } from '../lib/makingTime'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -46,7 +47,7 @@ export const Projects: CollectionConfig = {
     },
     { name: 'era', type: 'text', label: 'Époque / inspiration', admin: { description: 'ex. « Années folles », « Renaissance »' } },
     { name: 'materials', type: 'text', label: 'Matières', admin: { description: 'ex. velours, laine, dentelle' } },
-    { name: 'duration', type: 'text', label: 'Durée de réalisation', admin: { description: 'ex. 60 h' } },
+    ...makingTimeFields,
     { name: 'cover', type: 'upload', relationTo: 'media', label: 'Image principale', required: true },
     {
       name: 'gallery',

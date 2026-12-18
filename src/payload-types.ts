@@ -154,10 +154,11 @@ export interface Project {
    * ex. velours, laine, dentelle
    */
   materials?: string | null;
-  /**
-   * ex. 60 h
-   */
-  duration?: string | null;
+  makingMode?: ('none' | 'duration' | 'period') | null;
+  makingAmount?: number | null;
+  makingUnit?: ('hours' | 'days' | 'weeks' | 'months') | null;
+  makingStart?: string | null;
+  makingEnd?: string | null;
   cover: number | Media;
   gallery?:
     | {
@@ -296,7 +297,7 @@ export interface CostumeItem {
   madeOn?: string | null;
   makingMode?: ('none' | 'duration' | 'period') | null;
   makingAmount?: number | null;
-  makingUnit?: ('days' | 'weeks' | 'months') | null;
+  makingUnit?: ('hours' | 'days' | 'weeks' | 'months') | null;
   makingStart?: string | null;
   makingEnd?: string | null;
   pricePerDay?: number | null;
@@ -436,7 +437,11 @@ export interface ProjectsSelect<T extends boolean = true> {
   category?: T;
   era?: T;
   materials?: T;
-  duration?: T;
+  makingMode?: T;
+  makingAmount?: T;
+  makingUnit?: T;
+  makingStart?: T;
+  makingEnd?: T;
   cover?: T;
   gallery?:
     | T

@@ -10,7 +10,7 @@ export function availability(available: boolean | null | undefined, availableFro
   return { free: false, label: `Disponible à partir du ${day(availableFrom)}` }
 }
 
-const UNITS: Record<string, [string, string]> = { days: ['jour', 'jours'], weeks: ['semaine', 'semaines'], months: ['mois', 'mois'] }
+const UNITS: Record<string, [string, string]> = { hours: ['heure', 'heures'], days: ['jour', 'jours'], weeks: ['semaine', 'semaines'], months: ['mois', 'mois'] }
 const day = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
 
 /** Mois de réalisation, ex. « mars 2026 ». */

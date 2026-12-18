@@ -28,14 +28,14 @@ async function main() {
   const existing = await payload.count({ collection: 'projects' })
   if (!existing.totalDocs) {
     const demo = [
-      ['Robe de bal 1890', 'historique', 2025, 'Fin XIXe', 'soie, dentelle, baleines', '80 h'],
-      ["Cape d'elfe sylvestre", 'fantasy', 2025, 'Fantasy', 'velours, laine bouillie', '45 h'],
-      ['Redingote Régence', 'historique', 2024, 'Régence', 'drap de laine, lin', '60 h'],
-      ['Costume de scène « Le Songe »', 'scene', 2024, 'Théâtre', 'satin, tulle', '70 h'],
-      ['Armure de cuir du chevalier', 'cosplay', 2024, 'Médiéval', 'cuir, laiton', '55 h'],
-      ['Robe années folles', 'historique', 2023, '1920', 'crêpe, perles', '40 h'],
+      ['Robe de bal 1890', 'historique', 2025, 'Fin XIXe', 'soie, dentelle, baleines', 80],
+      ["Cape d'elfe sylvestre", 'fantasy', 2025, 'Fantasy', 'velours, laine bouillie', 45],
+      ['Redingote Régence', 'historique', 2024, 'Régence', 'drap de laine, lin', 60],
+      ['Costume de scène « Le Songe »', 'scene', 2024, 'Théâtre', 'satin, tulle', 70],
+      ['Armure de cuir du chevalier', 'cosplay', 2024, 'Médiéval', 'cuir, laiton', 55],
+      ['Robe années folles', 'historique', 2023, '1920', 'crêpe, perles', 40],
     ] as const
-    for (const [i, [title, category, year, era, materials, duration]] of demo.entries()) {
+    for (const [i, [title, category, year, era, materials, hours]] of demo.entries()) {
       const cover = await payload.create({
         collection: 'media',
         data: { alt: title },
@@ -44,7 +44,8 @@ async function main() {
       await payload.create({
         collection: 'projects',
         data: {
-          title, category, year, era, materials, duration,
+          title, category, year, era, materials,
+          makingMode: 'duration', makingAmount: hours, makingUnit: 'hours',
           cover: cover.id, published: true, featured: i < 4, order: i,
           summary: `Pièce de démonstration — ${title}. À remplacer par une vraie réalisation.`,
         },

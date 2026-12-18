@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { getPayloadClient, mediaUrl } from '@/lib/data'
+import { makingTimeLabel } from '@/lib/availability'
 import { Flourish, Illustration, Panel, Spray, sprayFor } from '@/components/ornaments'
 
 const CATS: Record<string, string> = { historique: 'Historique', fantasy: 'Fantasy', scene: 'Scène', cosplay: 'Cosplay', autre: 'Autre' }
@@ -25,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const p = await load((await params).slug)
   if (!p) notFound()
   const cover = mediaUrl(p.cover, 'large')
-  const rows = ([['Année', p.year], ['Époque', p.era], ['Matières', p.materials], ['Temps de travail', p.duration]] as const).filter(([, v]) => v)
+  const rows = ([['Année', p.year], ['Époque', p.era], ['Matières', p.materials], ['Temps de travail', makingTimeLabel(p)]] as const).filter(([, v]) => v)
   return (
     <>
       <Panel className="panel--top page">
