@@ -1,0 +1,17 @@
+/* ——— accueil : savoir-faire, atelier et carnet ——— */
+.craft { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.teardrop { width: 100%; max-width: 460px; justify-self: center; position: relative; z-index: 2; }
+.craft__body { position: relative; z-index: 2; }
+.split { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.split > div { position: relative; z-index: 2; }
+.split h2 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
+.split p { color: var(--ink-soft); font-size: var(--text-lg); margin-top: 0.4rem; }
+.split__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 1080px) {
+  .split { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .craft { grid-template-columns: 1fr; }
+  .teardrop { max-width: 300px; }
+  .split { grid-template-columns: 1fr; gap: 2.5rem; }
+}

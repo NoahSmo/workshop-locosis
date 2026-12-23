@@ -1,11 +1,14 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { Macondo_Swash_Caps, Cormorant_Garamond } from 'next/font/google'
-import './styles.css'
-import { Header } from '@/components/Header'
-import { Footer } from '@/components/Footer'
+import '@/styles/index.css'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
 import { SheetCorners } from '@/components/ornaments'
+import { JsonLd } from '@/components/JsonLd'
 import { getSettings } from '@/lib/data'
+import { siteJsonLd } from '@/lib/seo'
+import { SITE_URL } from '@/lib/site'
 
 const display = Macondo_Swash_Caps({ subsets: ['latin'], weight: '400', variable: '--font-display' })
 const body = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'], variable: '--font-body' })
@@ -13,18 +16,14 @@ const body = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600'], st
 // Contenu géré dans l'admin : rendu à la demande, jamais figé au build.
 export const dynamic = 'force-dynamic'
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
-  const title = `${s.brandName} — Créations de costumes`
-  const description = s.tagline || 'Costumes sur mesure, cousus à la main.'
   return {
-    metadataBase: new URL(site),
-    title: { default: title, template: `%s — ${s.brandName}` },
-    description,
-    openGraph: { type: 'website', locale: 'fr_FR', siteName: s.brandName, title, description, url: '/' },
-    twitter: { card: 'summary_large_image', title, description },
+    metadataBase: new URL(SITE_URL),
+    title: { default: s.brandName, template: `%s — ${s.brandName}` },
+    // Autorise les grandes images et les extraits complets dans les résultats.
+    robots: { 'max-image-preview': 'large', 'max-snippet': -1 },
+    verification: s.googleVerification ? { google: s.googleVerification } : undefined,
   }
 }
 
@@ -33,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="fr" className={`${display.variable} ${body.variable}`}>
       <body>
+        <JsonLd data={siteJsonLd(s)} />
         <div className="shell">
           <Header brand={s.brandName} catalogue={Boolean(s.catalogueEnabled)} />
           <main>

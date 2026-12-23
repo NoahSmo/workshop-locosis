@@ -1,4 +1,4 @@
-import { AboutSkeleton } from '@/components/Skeleton'
+import { AboutSkeleton } from '@/components/ui/Skeleton'
 
 export default function Loading() {
   return <AboutSkeleton />

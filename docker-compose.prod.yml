@@ -20,6 +20,7 @@ services:
       migrate: { condition: service_completed_successfully }
     volumes:
       - media:/app/media
+      - media_private:/app/media-private
 
   # Applique les migrations Payload avant chaque démarrage de l'app.
   migrate:
@@ -28,6 +29,10 @@ services:
     env_file: .env.prod
     environment:
       DATABASE_URL: postgres://locosis:${POSTGRES_PASSWORD}@postgres:5432/locosis
+    # Les photos aussi : une migration peut déplacer des fichiers.
+    volumes:
+      - media:/app/media
+      - media_private:/app/media-private
     depends_on:
       postgres: { condition: service_healthy }
 
@@ -50,3 +55,4 @@ services:
 volumes:
   pgdata:
   media:
+  media_private:

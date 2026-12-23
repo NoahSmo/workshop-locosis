@@ -13,9 +13,9 @@ export function availability(available: boolean | null | undefined, availableFro
 const UNITS: Record<string, [string, string]> = { hours: ['heure', 'heures'], days: ['jour', 'jours'], weeks: ['semaine', 'semaines'], months: ['mois', 'mois'] }
 const day = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
 
-/** Mois de réalisation, ex. « mars 2026 ». */
-export function madeOnLabel(madeOn: string | null | undefined) {
-  return madeOn ? new Date(madeOn).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }) : null
+/** Mois en toutes lettres, ex. « mars 2026 ». */
+export function monthLabel(date: string | null | undefined) {
+  return date ? new Date(date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }) : null
 }
 
 /** Temps de réalisation saisi dans l'admin : une durée (« 3 semaines ») ou une période (« du 2 février 2026 au 20 mars 2026 »). */

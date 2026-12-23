@@ -1,0 +1,12 @@
+/* ——— étapes numérotées ——— */
+.steps { list-style: none; margin: 1.6rem 0 1.4rem; }
+.steps li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 1.2rem; align-items: baseline; padding-block: 1.15rem; }
+.steps li + li { border-top: 1px solid var(--line-soft); }
+.steps__num { font-family: var(--font-title); font-size: 1.9rem; line-height: 1; color: var(--gold); text-align: right; }
+.steps h3 { font-size: var(--title-sm); }
+.steps p { color: var(--bronze); font-size: var(--text-lg); line-height: 1.4; margin-top: 0.15rem; }
+.steps .steps__note { color: var(--ink-soft); font-style: italic; font-size: var(--text-md); }
+@media (max-width: 600px) {
+  .steps li { grid-template-columns: 2.4rem 1fr; gap: 0.9rem; }
+  .steps__num { font-size: var(--title-sm); }
+}

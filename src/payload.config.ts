@@ -12,6 +12,7 @@ import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
 import { Clients } from './collections/Clients'
 import { Inquiries } from './collections/Inquiries'
+import { InquiryFiles } from './collections/InquiryFiles'
 import { CostumeItems } from './collections/CostumeItems'
 import { SiteSettings } from './globals/SiteSettings'
 
@@ -25,7 +26,7 @@ export default buildConfig({
     meta: { titleSuffix: ' — Atelier Locosis' },
   },
   i18n: { supportedLanguages: { fr }, fallbackLanguage: 'fr' },
-  collections: [Projects, Inquiries, Clients, CostumeItems, Media, Users],
+  collections: [Projects, Inquiries, Clients, InquiryFiles, CostumeItems, Media, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

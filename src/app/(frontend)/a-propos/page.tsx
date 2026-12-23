@@ -1,30 +1,29 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
-import { RichText } from '@payloadcms/richtext-lexical/react'
-import { getSettings, mediaUrl } from '@/lib/data'
-import { Flourish, Illustration, MedallionDecor, Panel } from '@/components/ornaments'
+import { Panel } from '@/components/layout/Panel'
+import { Flourish } from '@/components/ornaments'
+import { Button } from '@/components/ui/Button'
+import { Medallion } from '@/components/ui/Medallion'
+import { Prose } from '@/components/ui/Prose'
+import { getSettings } from '@/lib/data'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: "L'atelier" }
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings()
+  return pageMetadata({ title: `L'atelier de costumes${s.location ? `, ${s.location}` : ''}`, description: s.heroIntro || s.tagline || 'Costumes sur mesure, cousus à la main.', path: '/a-propos', image: s.aboutImage })
+}
 
 export default async function Page() {
   const s = await getSettings()
-  const img = mediaUrl(s.aboutImage, 'large')
   return (
-    <Panel className="panel--top page">
+    <Panel top page>
       <div className="about">
         <div className="about__text">
           <h1>L'atelier</h1>
           <Flourish />
-          <div className="prose">
-            {s.aboutText ? <RichText data={s.aboutText} /> : <p>{s.heroIntro || s.tagline}</p>}
-          </div>
-          <p><Link href="/commande" className="btn">Proposer un projet</Link></p>
+          <Prose data={s.aboutText}><p>{s.heroIntro || s.tagline}</p></Prose>
+          <p><Button href="/commande">Proposer un projet</Button></p>
         </div>
-        <div className="about__visual">
-          <MedallionDecor />
-          <div className="medallion">{img ? <Image src={img} alt="" fill sizes="(max-width:900px) 80vw, 440px" /> : <Illustration />}</div>
-        </div>
+        <Medallion image={s.aboutImage} className="about__visual" preload />
       </div>
     </Panel>
   )

@@ -70,6 +70,7 @@ export interface Config {
     projects: Project;
     inquiries: Inquiry;
     clients: Client;
+    'inquiry-files': InquiryFile;
     'costume-items': CostumeItem;
     media: Media;
     users: User;
@@ -87,6 +88,7 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
+    'inquiry-files': InquiryFilesSelect<false> | InquiryFilesSelect<true>;
     'costume-items': CostumeItemsSelect<false> | CostumeItemsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -183,6 +185,14 @@ export interface Project {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * 60 caractères environ. Vide : composé automatiquement.
+   */
+  metaTitle?: string | null;
+  /**
+   * 155 caractères environ. Vide : reprend le texte de la fiche.
+   */
+  metaDescription?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -241,11 +251,12 @@ export interface Inquiry {
   client: number | Client;
   clientEmail?: string | null;
   type: 'commande' | 'location' | 'retouche' | 'autre';
+  costume?: (number | null) | CostumeItem;
   subject: string;
   description: string;
   deadline?: string | null;
   budget?: string | null;
-  references?: (number | Media)[] | null;
+  references?: (number | InquiryFile)[] | null;
   quote?: number | null;
   internalNotes?: string | null;
   updatedAt: string;
@@ -303,8 +314,47 @@ export interface CostumeItem {
   pricePerDay?: number | null;
   deposit?: number | null;
   description?: string | null;
+  /**
+   * 60 caractères environ. Vide : composé automatiquement.
+   */
+  metaTitle?: string | null;
+  /**
+   * 155 caractères environ. Vide : reprend le texte de la fiche.
+   */
+  metaDescription?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Images jointes aux demandes. Privées : elles n'apparaissent jamais sur le site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-files".
+ */
+export interface InquiryFile {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumb?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -368,6 +418,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'clients';
         value: number | Client;
+      } | null)
+    | ({
+        relationTo: 'inquiry-files';
+        value: number | InquiryFile;
       } | null)
     | ({
         relationTo: 'costume-items';
@@ -452,6 +506,8 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   summary?: T;
   description?: T;
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -464,6 +520,7 @@ export interface InquiriesSelect<T extends boolean = true> {
   client?: T;
   clientEmail?: T;
   type?: T;
+  costume?: T;
   subject?: T;
   description?: T;
   deadline?: T;
@@ -490,6 +547,38 @@ export interface ClientsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-files_select".
+ */
+export interface InquiryFilesSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumb?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "costume-items_select".
  */
 export interface CostumeItemsSelect<T extends boolean = true> {
@@ -511,6 +600,8 @@ export interface CostumeItemsSelect<T extends boolean = true> {
   pricePerDay?: T;
   deposit?: T;
   description?: T;
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -670,6 +761,10 @@ export interface SiteSetting {
    * Coche quand tu es prêt à lancer la location. Sinon la page reste invisible.
    */
   catalogueEnabled?: boolean | null;
+  /**
+   * Valeur « content » de la balise google-site-verification, si le site est validé par balise.
+   */
+  googleVerification?: string | null;
   legalName?: string | null;
   siret?: string | null;
   legalAddress?: string | null;
@@ -698,6 +793,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   catalogueEnabled?: T;
+  googleVerification?: T;
   legalName?: T;
   siret?: T;
   legalAddress?: T;

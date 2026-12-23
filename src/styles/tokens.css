@@ -1,0 +1,86 @@
+/* Atelier Locosis — jetons du design system. Seul fichier autorisé à contenir des couleurs brutes
+   (vérifié par tests/int/design-system.int.spec.ts). Aperçu : pnpm dev, puis /design-system. */
+:root {
+  color-scheme: light;
+
+  /* ——— palette, tirée du logo : crème, verts de la couronne, ocre, brun du monogramme, mauve des fleurs ——— */
+  --parchment: #e9e3cc;
+  --cream: #f1e9d2;
+  --ivory-shade: #efe6cb;
+  --ivory-mid: #f4eddb;
+  --ivory: #fbf7ea;
+  --paper: #fffdf7;
+  --mist: #e4dcc7;
+  --sage: #6f8a52;
+  --sage-light: #aebb80;
+  --forest: #35553a;
+  --forest-mid: #46674a;
+  --forest-deep: #273f2c;
+  --gold: #a87a42;
+  --gold-light: #ddd08a;
+  --ochre: #c48a48;
+  --ochre-light: #e8c48c;
+  --bronze: #7e5734;
+  --mauve: #976862;
+  --mauve-light: #d3b2a8;
+  --mauve-pale: #ecdcd4;
+  --ink: #3a291d;
+  --ink-soft: #634d3b;
+  --steel: #6f695f;
+  --steel-light: #e4dfd4;
+  --error: #8a1c1c;
+
+  /* ——— filets, voiles et ombres ——— */
+  --line: rgb(168 122 66 / 0.5);
+  --line-soft: rgb(168 122 66 / 0.3);
+  --line-field: rgb(126 87 52 / 0.55);
+  --line-on-dark: rgb(221 208 138 / 0.6);
+  --line-on-dark-soft: rgb(221 208 138 / 0.3);
+  --tint: rgb(168 122 66 / 0.14);
+  --veil: rgb(255 253 247 / 0.7);
+  --shade: rgb(58 41 29 / 0.35);
+  --focus-halo: rgb(53 85 58 / 0.18);
+
+  /* Double filet doré : 1px franc, intervalle de la couleur du fond (--ring-gap), second filet adouci.
+     Le premier ombrage est peint au-dessus : l'intervalle doit être opaque, sinon le second filet remplit toute la bande. */
+  --ring: inset 0 0 0 1px var(--gold), inset 0 0 0 6px var(--ring-gap, var(--ivory)), inset 0 0 0 7px var(--line);
+  --halo: 0 0 0 1px var(--gold), 0 0 0 8px var(--cream), 0 0 0 9px var(--gold);
+  --lift-sm: 0 1px 1px rgb(58 41 29 / 0.04), 0 6px 18px -10px rgb(58 41 29 / 0.25);
+  --lift: 0 2px 4px rgb(58 41 29 / 0.05), 0 18px 36px -16px rgb(58 41 29 / 0.38);
+  --drop: drop-shadow(0 8px 10px rgb(58 41 29 / 0.16));
+
+  /* ——— ornements SVG : une surface sombre (.on-dark) redéfinit ces quatre jetons ——— */
+  --orn-line: var(--gold);
+  --orn-fill: var(--gold);
+  --orn-stem: var(--sage);
+  --orn-leaf-line: var(--forest);
+
+  /* ——— typographie ——— */
+  --font-title: var(--font-display), Georgia, serif;
+  --font-text: var(--font-body), Georgia, serif;
+  --title-lg: clamp(2.6rem, 5.2vw, 4.9rem);
+  --title-md: clamp(1.9rem, 3vw, 2.6rem);
+  --title-sm: 1.45rem;
+  --text-lead: 1.38rem;
+  --text-body: 1.22rem;
+  --text-body-sm: 1.16rem;
+  --text-lg: 1.1rem;
+  --text-md: 1rem;
+  --text-sm: 0.95rem;
+  --text-caps: 0.8rem;
+  --track-caps: 0.16em;
+
+  /* ——— forme, espace, mouvement ——— */
+  --radius: 3px;
+  /* Cadre de page : filet intérieur à --inset, interrompu aux angles sur --notch (encoche des ornements). */
+  --inset: 10px;
+  --notch: 22px;
+  --header-h: clamp(150px, 15vw, 190px);
+  --pad-y: clamp(3rem, 6vw, 5.5rem);
+  --pad-x: clamp(1.5rem, 6.5vw, 6rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (max-width: 900px) {
+  :root { --header-h: 0px; --inset: 7px; --notch: 15px; }
+}

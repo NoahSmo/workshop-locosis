@@ -1,0 +1,8 @@
+/* ——— en-tête de page ——— */
+.page > *:not(.corner) { position: relative; z-index: 2; }
+.page__head { text-align: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.page__head .flourish { margin: 1.2rem auto 0; }
+.page__head p { margin: 1.4rem auto 0; color: var(--ink-soft); }
+@media (max-width: 900px) {
+  .page__head h1 { font-size: clamp(2.1rem, 9vw, 3rem); }
+}

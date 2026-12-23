@@ -1,20 +1,20 @@
 import type { Metadata } from 'next'
 import { getSettings } from '@/lib/data'
-import { Flourish, Panel } from '@/components/ornaments'
+import { pageMetadata } from '@/lib/seo'
+import { Panel } from '@/components/layout/Panel'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { Prose } from '@/components/ui/Prose'
 
-export const metadata: Metadata = { title: 'Mentions légales' }
+export const generateMetadata = (): Promise<Metadata> => pageMetadata({ title: 'Mentions légales', description: 'Éditeur, hébergement, données personnelles et propriété intellectuelle.', path: '/mentions-legales' })
 
 export default async function Page() {
   const s = await getSettings()
   const editor = s.legalName || s.brandName
   const contact = s.contactEmail || "l'adresse de contact"
   return (
-    <Panel className="panel--top page">
-      <header className="page__head">
-        <h1>Mentions légales</h1>
-        <Flourish />
-      </header>
-      <div className="prose prose--narrow">
+    <Panel top page>
+      <PageHeader title="Mentions légales" />
+      <Prose narrow>
         <h2>Éditeur du site</h2>
         <p>
           {editor}, entrepreneur individuel{s.siret ? `, SIRET ${s.siret}` : ''}.
@@ -37,7 +37,7 @@ export default async function Page() {
         <p>
           Les informations saisies dans le formulaire de demande (nom, email, téléphone, description du projet, images d'inspiration) servent uniquement à répondre à votre demande, établir un devis et suivre la commande ou la location. Base légale : mesures précontractuelles prises à votre demande.
         </p>
-        <p>Elles ne sont ni revendues ni transmises à des tiers, et restent stockées sur le serveur décrit ci-dessus. Conservation : 3 ans après le dernier contact, puis suppression.</p>
+        <p>Elles ne sont ni revendues ni transmises à des tiers, et restent stockées sur le serveur décrit ci-dessus. Les images jointes sont conservées à part et ne sont pas accessibles publiquement. Conservation : 3 ans après le dernier contact, puis suppression.</p>
         <p>
           Vous pouvez accéder à vos données, les rectifier, les faire supprimer ou vous opposer à leur traitement en écrivant à {s.contactEmail ? <a href={`mailto:${s.contactEmail}`}>{s.contactEmail}</a> : contact}. En cas de désaccord, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener noreferrer">cnil.fr</a>).
         </p>
@@ -47,7 +47,7 @@ export default async function Page() {
 
         <h2>Propriété intellectuelle</h2>
         <p>Les photographies, créations, dessins et le logo présentés sur ce site sont la propriété de {editor}. Toute reproduction sans autorisation est interdite.</p>
-      </div>
+      </Prose>
     </Panel>
   )
 }

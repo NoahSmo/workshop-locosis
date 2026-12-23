@@ -1,68 +1,66 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPayloadClient, getSettings, mediaUrl } from '@/lib/data'
-import { Flourish, Illustration, Panel, Spray, sprayFor } from '@/components/ornaments'
-import { availability, madeOnLabel, makingTimeLabel } from '@/lib/availability'
+import { Panel } from '@/components/layout/Panel'
+import { Button } from '@/components/ui/Button'
+import { DetailLayout } from '@/components/ui/DetailLayout'
+import { Gallery } from '@/components/ui/Gallery'
+import { SpecList } from '@/components/ui/SpecList'
+import { availability, makingTimeLabel, monthLabel } from '@/lib/availability'
+import { getCostume, getCostumes } from '@/lib/data'
+import { costumeJsonLd, costumeSeo, pageMetadata } from '@/lib/seo'
+import { CostumeGrid } from '@/components/CostumeGrid'
+import { JsonLd } from '@/components/JsonLd'
+import { OrnateTitle } from '@/components/ui/OrnateTitle'
 
-const CONDITION: Record<string, string> = { excellent: 'Excellent', bon: 'Bon', use: 'Usé (patiné)' }
+type Props = { params: Promise<{ slug: string }> }
 
-async function load(slug: string) {
-  const s = await getSettings()
-  if (!s.catalogueEnabled) return null
-  const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'costume-items', where: { slug: { equals: slug }, published: { equals: true } }, limit: 1, depth: 1 })
-  return res.docs[0] ?? null
+const CONDITION = { excellent: 'Excellent', bon: 'Bon', use: 'Usé (patiné)' }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const c = await getCostume((await params).slug)
+  return c ? pageMetadata({ ...costumeSeo(c), path: `/catalogue/${c.slug}`, image: c.photos?.[0] }) : {}
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const c = await load((await params).slug)
-  return c ? { title: c.name, description: c.description || undefined } : {}
-}
-
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const c = await load((await params).slug)
+export default async function Page({ params }: Props) {
+  const c = await getCostume((await params).slug)
   if (!c) notFound()
   const a = availability(c.available, c.availableFrom)
-  const photos = (Array.isArray(c.photos) ? c.photos : []).map((p) => mediaUrl(p, 'large')).filter(Boolean) as string[]
-  const rows = ([
-    ['Époque', c.era],
-    ['Taille', c.size],
-    ['État', c.condition && CONDITION[c.condition]],
-    ['Réalisé en', madeOnLabel(c.madeOn)],
-    ['Temps de réalisation', makingTimeLabel(c)],
-    ['Prix par jour', c.pricePerDay != null && `${c.pricePerDay} €`],
-    ['Caution', c.deposit != null && `${c.deposit} €`],
-    ['Disponibilité', a.label],
-  ] as const).filter(([, v]) => v)
+  const [cover, ...others] = c.photos ?? []
+  const suggestions = (await getCostumes()).filter((x) => x.id !== c.id).slice(0, 4)
   return (
-    <Panel className="panel--top page">
-      <nav className="crumbs" aria-label="Fil d'Ariane">
-        <Link href="/catalogue">Location</Link>
-        <span aria-current="page">{c.name}</span>
-      </nav>
-      <div className="detail">
-        <div className="detail__visual">
-          <Spray kind={sprayFor(c.slug)} className="detail__spray detail__spray--l" />
-          <Spray kind={sprayFor(c.slug, 3)} className="detail__spray detail__spray--r" flip />
-          <div className="detail__arch">{photos[0] ? <Image src={photos[0]} alt={c.name} fill priority sizes="(max-width:900px) 90vw, 520px" /> : <Illustration />}</div>
-        </div>
-        <div className="detail__text">
-          <h1>{c.name}</h1>
-          <Flourish />
-          {c.description && <p className="detail__lede">{c.description}</p>}
-          <dl className="specs">
-            {rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-          <p><Link href="/commande?type=location" className="btn">{a.free ? 'Demander la location' : 'Réserver pour plus tard'}</Link></p>
-        </div>
-      </div>
-      {photos.length > 1 && (
-        <div className="gallery">
-          {photos.slice(1).map((src) => <figure key={src}><Image src={src} alt={c.name} width={900} height={1125} sizes="(max-width:600px) 100vw, 50vw" /></figure>)}
-        </div>
+    <>
+      <Panel top page>
+        <JsonLd data={costumeJsonLd(c)} />
+        <DetailLayout
+          slug={c.slug}
+          title={c.name}
+          trail={[{ href: '/catalogue', label: 'Location' }]}
+          image={cover}
+          imageAlt={c.name}
+          lede={c.description}
+          action={<Button href={`/commande?type=location&costume=${c.slug}`}>{a.free ? 'Demander la location' : 'Réserver pour plus tard'}</Button>}
+        >
+          <SpecList
+            rows={[
+              ['Époque', c.era],
+              ['Taille', c.size],
+              ['État', c.condition && CONDITION[c.condition]],
+              ['Réalisé en', monthLabel(c.madeOn)],
+              ['Temps de réalisation', makingTimeLabel(c)],
+              ['Prix par jour', c.pricePerDay != null && `${c.pricePerDay} €`],
+              ['Caution', c.deposit != null && `${c.deposit} €`],
+              ['Disponibilité', a.label],
+            ]}
+          />
+        </DetailLayout>
+        {others.length > 0 && <Gallery items={others.map((image) => ({ image, alt: c.name }))} />}
+      </Panel>
+      {suggestions.length > 0 && (
+        <Panel page>
+          <OrnateTitle>Autres costumes à louer</OrnateTitle>
+          <CostumeGrid costumes={suggestions} level={3} />
+        </Panel>
       )}
-    </Panel>
+    </>
   )
 }

@@ -1,0 +1,32 @@
+/* ——— base ——— */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.24em; text-decoration-thickness: 1px; text-decoration-color: var(--gold); transition: color 0.2s var(--ease-out), text-decoration-color 0.2s var(--ease-out); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible { outline-color: var(--gold-light); }
+::selection { background: var(--forest); color: var(--ivory); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.center { text-align: center; margin-inline: auto; }
+p { max-width: 62ch; text-wrap: pretty; }
+
+h1, h2, h3 { font-family: var(--font-title); font-weight: 400; color: var(--forest); line-height: 1.08; text-wrap: balance; }
+h1 { font-size: var(--title-lg); }
+h2 { font-size: var(--title-md); }
+h3 { font-size: var(--title-sm); }
+/* Petites capitales espacées : navigation, boutons, liens, puces. */
+.caps { text-transform: uppercase; letter-spacing: var(--track-caps); font-size: var(--text-caps); font-weight: 600; }
+@media (max-width: 600px) {
+  body { font-size: var(--text-body-sm); }
+}
