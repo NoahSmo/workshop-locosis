@@ -54,35 +54,33 @@
 /* Sur fond forêt : les ornements suivent les jetons --orn-*, redéfinis par la surface. */
 .on-dark { --orn-line: var(--gold-light); --orn-fill: var(--gold-light); --orn-stem: var(--sage-light); --orn-leaf-line: var(--sage-light); }
 
-/* emblèmes */
-.emblem { width: 66px; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
-.emblem .e-wood { fill: var(--ochre-light); stroke: var(--bronze); stroke-width: 1.3; }
-.emblem .e-grain { fill: none; stroke: var(--bronze); stroke-width: 0.8; opacity: 0.45; }
-.emblem .e-thread { fill: var(--mauve-light); stroke: var(--mauve); stroke-width: 1.3; }
-.emblem .e-wind { fill: none; stroke: var(--mauve); stroke-width: 1; opacity: 0.7; }
-.emblem .e-strand { fill: none; stroke: var(--mauve); stroke-width: 1.6; }
-.emblem .e-needle { fill: var(--mist); stroke: var(--ink-soft); stroke-width: 1; }
-.emblem .e-eye { fill: var(--paper); }
-.emblem .e-leaf { fill: var(--sage-light); stroke: var(--sage); stroke-width: 1.2; }
-.emblem .e-vein { fill: none; stroke: var(--sage); stroke-width: 0.9; }
-.emblem .e-bead { fill: var(--gold-light); stroke: var(--gold); stroke-width: 1.1; }
-.emblem .e-rivet { fill: var(--bronze); }
-/* ruban : liseré doré, bande ocre, graduations en pointillé le long du tracé */
-.emblem .e-tape-edge { fill: none; stroke: var(--gold); stroke-width: 10; }
-.emblem .e-tape-band { fill: none; stroke: var(--ochre-light); stroke-width: 8; }
-.emblem .e-tape-ticks { fill: none; stroke: var(--bronze); stroke-width: 3.2; stroke-dasharray: 0.8 3.2; stroke-linecap: butt; }
-.emblem .e-case { fill: var(--forest-mid); stroke: var(--forest-deep); stroke-width: 1.3; }
-.emblem .e-caseline { fill: none; stroke: var(--gold-light); stroke-width: 1; opacity: 0.7; }
-.emblem .e-petal { fill: var(--gold-light); opacity: 0.85; }
-.emblem .e-fab { stroke-width: 1.2; }
-.emblem .e-fab--ochre { fill: var(--ochre-light); stroke: var(--ochre); }
-.emblem .e-fab--sage { fill: var(--sage-light); stroke: var(--sage); }
-.emblem .e-fab--mauve { fill: var(--mauve-pale); stroke: var(--mauve); }
-.emblem .e-pattern--ochre { fill: none; stroke: var(--ochre); stroke-width: 1.4; opacity: 0.7; }
-.emblem .e-dot--sage { fill: var(--sage); }
-.emblem .e-floret { fill: var(--mauve-light); stroke: var(--mauve); stroke-width: 0.7; }
-.emblem .e-stitch { fill: none; stroke: var(--mauve); stroke-width: 0.9; stroke-dasharray: 2 2; opacity: 0.7; }
-/* icônes de réseaux sociaux : au trait, dans la couleur du texte */
-.icon--social { width: 26px; }
-.o-icon { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.o-icon-dot { fill: currentColor; stroke: none; }
+/* emblèmes : un seul contour brun, une teinte et son ombre par matière */
+.emblem { width: 66px; overflow: visible; fill: none; stroke: var(--bronze); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.e-wood { fill: var(--ochre); }
+.e-wood--top { fill: var(--ochre-light); }
+.e-hole { fill: var(--bronze); stroke: none; }
+.e-brass { fill: var(--gold-light); }
+.e-thread { fill: var(--mauve-light); }
+.e-wind { stroke: var(--mauve); stroke-width: 1.2; }
+.e-strand { stroke: var(--mauve); stroke-width: 1.8; }
+.e-needle { fill: var(--steel-light); stroke-width: 1.2; }
+.e-tape { fill: var(--ochre-light); }
+.e-tape--top { fill: var(--ivory-shade); }
+.e-tape--shade { fill: var(--ochre); }
+.e-ticks { stroke-width: 1.2; stroke-linecap: butt; }
+.e-coil { stroke-width: 1.1; }
+.e-fab--ochre { fill: var(--ochre-light); }
+.e-fab--sage { fill: var(--sage-light); }
+.e-fab--mauve { fill: var(--mauve-pale); }
+.e-stripe { stroke: var(--ochre); stroke-width: 1.8; stroke-linecap: butt; }
+.e-dot { fill: var(--forest-mid); stroke: none; }
+.e-floret { fill: var(--mauve); stroke: none; }
+.e-heart { fill: var(--gold-light); stroke: none; }
+
+/* icônes d'interface : pleines, dans la couleur du texte */
+.icon { fill: currentColor; }
+.icon__stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon--star { color: var(--orn-fill); }
+.icon--star .icon__stroke { stroke-width: 1.5; }
+.icon--social { width: 40px; }
+.icon__ring { fill: none; stroke: currentColor; stroke-width: 1.1; opacity: 0.6; transition: fill 0.2s var(--ease-out), opacity 0.2s var(--ease-out); }

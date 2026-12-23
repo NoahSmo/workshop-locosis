@@ -131,7 +131,7 @@ export default function Page() {
         <Specimen name="Surface sombre" note="Poser .on-dark sur la surface : les jetons --orn-* des ornements s'adaptent.">
           <div className="ds__dark on-dark">
             <Flourish />
-            <SocialIcon label="Instagram" />
+            <div className="ds__row">{['Instagram', 'Facebook', 'TikTok', 'YouTube', 'Pinterest'].map((l) => <SocialIcon key={l} label={l} />)}</div>
             <InlineEmailForm id="ds-inline" action="/commande" submit="Proposer un projet" />
           </div>
         </Specimen>

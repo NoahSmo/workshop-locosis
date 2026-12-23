@@ -123,61 +123,59 @@ export function Teardrop() {
 }
 
 /* Coupon du nuancier, pivot en (0, 0), bord haut cranté (ciseaux cranteurs). */
-const SWATCH = 'M-10 4H10V-56l-2.5-4-2.5 4-2.5-4-2.5 4-2.5-4-2.5 4-2.5-4-2.5 4V4Z'
+const SWATCH = 'M-12 3V-58l3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4V3a3 3 0 0 1-3 3H-9a3 3 0 0 1-3-3z'
 
-/* Emblèmes illustrés des engagements (accueil), en couleurs pleines, viewBox 0 0 96 96. */
+/* Règles communes aux emblèmes : contour brun unique, dessin centré dans la grille de 96 avec 8 de marge,
+   objets vus légèrement du dessus, laiton pour les petites pièces. */
 const EMBLEMS = {
-  // Bobine de bois ; le fil file en coup de fouet jusqu'au chas de l'aiguille.
+  // Bobine et aiguille enfilée.
   bobine: (
     <>
-      <path d="M12 84c5-11 13-15 22-15-5 9-13 14-22 15z" className="e-leaf" />
-      <path d="M12 84c4-7 10-11 16-12" className="e-vein" />
-      <rect x="25" y="26" width="26" height="40" className="e-thread" />
-      <path d="M25 33q13-3 26 0M25 40q13-3 26 0M25 47q13-3 26 0M25 54q13-3 26 0M25 61q13-3 26 0" className="e-wind" />
-      <rect x="19" y="19" width="38" height="8" rx="2.5" className="e-wood" />
-      <rect x="19" y="65" width="38" height="8" rx="2.5" className="e-wood" />
-      <path d="M24 23h28M24 69h28" className="e-grain" />
-      <path d="M64 88L84.3 11.5a1.8 1.8 0 0 1 3.4 1z" className="e-needle" />
-      <ellipse cx="84.1" cy="18.7" rx="0.75" ry="2.8" transform="rotate(16 84.1 18.7)" className="e-eye" />
-      <path d="M51 42c13-4 21 10 11 16-7 4-12-4-6-8 8-6 22-16 28-31.3 5 4 8 11 5 18" className="e-strand" />
+      <path d="M16 74v6c0 4 10 7 22 7s22-3 22-7v-6z" className="e-wood" />
+      <ellipse cx="38" cy="74" rx="22" ry="7" className="e-wood" />
+      <path d="M23 24c2 16 2 32 0 48 4 4 26 4 30 0-2-16-2-32 0-48z" className="e-thread" />
+      <path d="M24 33c6 4 22 4 28 0M24.5 41c6 4 21 4 27 0M24.5 49c6 4 21 4 27 0M24.5 57c6 4 21 4 27 0M24 65c6 4 22 4 28 0" className="e-wind" />
+      <path d="M16 16v6c0 4 10 7 22 7s22-3 22-7v-6z" className="e-wood" />
+      <ellipse cx="38" cy="16" rx="22" ry="7" className="e-wood e-wood--top" />
+      <ellipse cx="38" cy="16" rx="6" ry="2" className="e-hole" />
+      <path d="M69 87L79.4 12.5a2.6 2.6 0 0 1 5.1.7z" className="e-needle" />
+      <path d="M51.5 57c11 6 21-2 16-10-4-6-12-1-9 5 5 9 20-10 23.3-34.5 6 5 8 13 4 21" className="e-strand" />
     </>
   ),
-  // Mètre ruban qui se déroule en volute depuis son boîtier.
+  // Mètre ruban enroulé, dont l'extrémité se déroule.
   mesure: (
-    <>
-      <path d="M44 56C60 47 52 24 68 17c14-6 27 9 19 21-6 9-20 7-18-3" className="e-tape-edge" />
-      <path d="M44 56C60 47 52 24 68 17c14-6 27 9 19 21-6 9-20 7-18-3" className="e-tape-band" />
-      <path d="M44 56C60 47 52 24 68 17c14-6 27 9 19 21-6 9-20 7-18-3" className="e-tape-ticks" />
-      <circle cx="69" cy="35" r="3.6" className="e-bead" />
-      <circle cx="30" cy="66" r="20" className="e-case" />
-      <circle cx="30" cy="66" r="14" className="e-caseline" />
-      <path d="M30 54.5c2.5 4 2.5 7 0 11.5-2.5-4.5-2.5-7.5 0-11.5zM18.5 66c4-2.5 7-2.5 11.5 0-4.5 2.5-7.5 2.5-11.5 0zM41.5 66c-4 2.5-7 2.5-11.5 0 4.5-2.5 7.5-2.5 11.5 0zM30 77.5c-2.5-4-2.5-7 0-11.5 2.5 4.5 2.5 7.5 0 11.5z" className="e-petal" />
-      <circle cx="30" cy="66" r="3" className="e-bead" />
-    </>
+    <g transform="translate(-3 4)">
+      <path d="M40 46a28 14 0 0 0 28-14v26a28 14 0 0 1-28 14z" className="e-tape e-tape--shade" />
+      <path d="M12 32a28 14 0 0 0 28 14c13 0 18-5 28-5 9 0 12 5 22 4v26c-10 1-13-4-22-4-10 0-15 5-28 5a28 14 0 0 1-28-14z" className="e-tape" />
+      <path d="M13.4 36.4v6M16.7 39.8v6M20.7 42.1v6M25.0 43.8v11M29.5 45.0v6M34.1 45.7v6M38.9 46.0v6M43.5 45.9v11M48.2 45.3v6M52.7 44.2v6M57.2 42.9v6M61.7 41.7v11M66.4 41.0v6M71.0 41.2v6M75.5 42.3v6M79.9 43.8v11" className="e-ticks" />
+      <path d="M85 45.2q2.5.1 5-.2v26q-2.5.3-5 .2z" className="e-brass" />
+      <ellipse cx="40" cy="32" rx="28" ry="14" className="e-tape e-tape--top" />
+      <path d="M61 32c0 6-9 10.5-21 10.5S18.5 38 18.5 32 28 21.5 40 21.5 57 26 57 32s-7 7.5-16.5 7.5S25 36.5 25 32s6-7 15-7 13 3 13 7" className="e-coil" />
+      <ellipse cx="40" cy="32" rx="8.5" ry="4" className="e-hole" />
+    </g>
   ),
-  // Nuancier en éventail : rayure, semis de pois, fleurettes, réunis par un rivet.
+  // Nuancier en éventail : rayures, pois et fleurettes, réunis par un œillet de laiton.
   tissu: (
     <>
-      <g transform="translate(24 80) rotate(4)">
+      <g transform="translate(48 82) rotate(-31)">
         <path d={SWATCH} className="e-fab e-fab--ochre" />
-        <path d="M-5 -54V2M0 -54V2M5 -54V2" className="e-pattern e-pattern--ochre" />
+        <path d="M-6 -56V4M0 -56V4M6 -56V4" className="e-stripe" />
       </g>
-      <g transform="translate(24 80) rotate(29)">
+      <g transform="translate(48 82) rotate(31)">
         <path d={SWATCH} className="e-fab e-fab--sage" />
-        {[-48, -38, -28, -18, -8].map((y) => [-5, 0, 5].map((x) => <circle key={`${x}${y}`} cx={x} cy={y + (x === 0 ? 5 : 0)} r="1.3" className="e-dot e-dot--sage" />))}
+        {[-52, -42, -32, -22].map((y) => [-6, 0, 6].map((x) => <circle key={`${x}${y}`} cx={x} cy={y + (x === 0 ? 5 : 0)} r="1.7" className="e-dot" />))}
       </g>
-      <g transform="translate(24 80) rotate(54)">
+      <g transform="translate(48 82)">
         <path d={SWATCH} className="e-fab e-fab--mauve" />
-        {[-44, -26, -8].map((y) => (
+        {[-46, -29].map((y) => (
           <g key={y} transform={`translate(0 ${y})`}>
-            <path d="M0-5c2 2 2 3 0 5-2-2-2-3 0-5zM0 5c-2-2-2-3 0-5 2 2 2 3 0 5zM-5 0c2-2 3-2 5 0-2 2-3 2-5 0zM5 0c-2 2-3 2-5 0 2-2 3-2 5 0z" className="e-floret" />
-            <circle r="1.1" className="e-bead" />
+            {[0, 90, 180, 270].map((a) => <path key={a} d="M0 0c-3.5-2.5-3-5.5 0-7.5 3 2 3.5 5 0 7.5z" transform={`rotate(${a})`} className="e-floret" />)}
+            <circle r="1.7" className="e-heart" />
           </g>
         ))}
-        <path d="M-7 1V-52M7 1V-52" className="e-stitch" />
       </g>
-      <circle cx="24" cy="80" r="5.5" className="e-bead" />
-      <circle cx="24" cy="80" r="1.8" className="e-rivet" />
+      <circle cx="48" cy="79" r="5.5" className="e-brass" />
+      <circle cx="48" cy="79" r="2" className="e-hole" />
     </>
   ),
 }
@@ -192,33 +190,41 @@ export function Emblem({ name }: { name: EmblemName }) {
   )
 }
 
-/** Étoile de broderie, à la fin des boutons principaux. */
+/** Étoile de broderie, à la fin des boutons principaux : quatre pétales au passé plat, quatre points lancés. */
 export function StarIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" className="o-line" />
-      <circle cx="12" cy="12" r="4" className="o-gild" />
+    <svg className="icon icon--star" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 0.5C14.2 5 14.2 8 12 12 9.8 8 9.8 5 12 .5zM23.5 12C19 14.2 16 14.2 12 12c4-2.2 7-2.2 11.5 0zM12 23.5C9.8 19 9.8 16 12 12c2.2 4 2.2 7 0 11.5zM.5 12C5 9.8 8 9.8 12 12c-4 2.2-7 2.2-11.5 0z" />
+      <path d="M15.8 8.2l2.7-2.7M15.8 15.8l2.7 2.7M8.2 15.8l-2.7 2.7M8.2 8.2L5.5 5.5" className="icon__stroke" />
     </svg>
   )
 }
 
-/** Icône de réseau social selon le libellé saisi dans l'admin. */
+/* Glyphes pleins sur une grille de 24, posés dans un anneau commun qui égalise leurs tailles. */
+const SOCIALS = [
+  {
+    match: 'insta',
+    glyph: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="5.5" className="icon__stroke" />
+        <circle cx="12" cy="12" r="4.2" className="icon__stroke" />
+        <circle cx="17" cy="7" r="1.3" />
+      </>
+    ),
+  },
+  { match: 'face', glyph: <path d="M13.8 13.5h2.7l1-4h-3.7v-2c0-1 0-2 2-2h1.7V2.2C17.1 2.1 16 2 14.7 2 11.8 2 9.8 3.7 9.8 6.7v2.8h-3v4h3V22h4z" /> },
+  { match: 'tiktok', glyph: <path d="M16 8.2v7.3a6.5 6.5 0 1 1-5-6.3v3.2a3.5 3.5 0 1 0 2 3.1V2h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8z" /> },
+  { match: 'youtube', glyph: <path fillRule="evenodd" d="M6 4.5h12a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5H6A4.5 4.5 0 0 1 1.5 15V9A4.5 4.5 0 0 1 6 4.5zM9.8 8.3v7.4l6.4-3.7z" /> },
+  { match: 'pinterest', glyph: <path d="M12.4 2C7.9 2 4.5 5 4.5 9c0 2.8 1.6 5 2.9 5 .6 0 .9-1.4.9-1.7 0-.4-1-1.2-1-2.9 0-3 2.2-5.2 5.1-5.2 2.7 0 4.4 1.6 4.4 4.2 0 2.2-1 5.7-3.3 5.7-1 0-1.8-.7-1.8-1.7 0-1.4 1-2.8 1-4.2 0-2.5-3.6-2-3.6 1 0 .7.1 1.3.4 1.9-.5 2.2-1.6 5.5-1.6 7.9 0 .8.1 1.9.2 2.7.1.3.2.3.4.1 1.9-2.6 1.9-3.3 2.7-6.6.5.9 1.7 1.4 2.7 1.4 4 0 5.7-3.9 5.7-7.5C19.5 4.8 16.2 2 12.4 2z" /> },
+]
+
+/** Icône de réseau social selon le libellé saisi dans l'admin ; le libellé lui-même si le réseau est inconnu. */
 export function SocialIcon({ label }: { label: string }) {
-  const k = label.toLowerCase()
-  const d = k.includes('insta')
-    ? <><rect x="8" y="8" width="32" height="32" rx="10" /><circle cx="24" cy="24" r="7" /><circle cx="33" cy="15" r="1.6" className="o-icon-dot" /></>
-    : k.includes('face')
-      ? <path d="M27 41V25.5h5.2l.8-6H27v-3.6c0-1.8.6-3 3.1-3H34V7.6A40 40 0 0 0 29.4 7.3c-4.6 0-7.4 2.8-7.4 7.8v4.4h-5v6h5V41" />
-      : k.includes('tiktok')
-        ? <path d="M27 8v20.5a6.5 6.5 0 1 1-6.5-6.5M27 8c.8 5 4.5 8.6 9.5 9" />
-        : k.includes('youtube')
-          ? <><rect x="6" y="12" width="36" height="24" rx="8" /><path d="M21 19v10l8.5-5z" /></>
-          : k.includes('pinterest')
-            ? <><circle cx="24" cy="24" r="17" /><path d="M21.5 40.5L25 26.5M23.6 30c1 1.8 3 2.8 5.2 2.8 4.4 0 7.2-4 7.2-8.6C36 18.6 31.6 15 25.5 15 19 15 15 19.4 15 24.4c0 2.5.9 4.4 2.5 5.4" /></>
-            : null
-  return d ? (
-    <svg className="icon icon--social" viewBox="0 0 48 48" role="img" aria-label={label}>
-      <g className="o-icon">{d}</g>
+  const social = SOCIALS.find(({ match }) => label.toLowerCase().includes(match))
+  return social ? (
+    <svg className="icon icon--social" viewBox="0 0 44 44" role="img" aria-label={label}>
+      <circle cx="22" cy="22" r="21" className="icon__ring" />
+      <g transform="translate(10.6 10.6) scale(0.95)">{social.glyph}</g>
     </svg>
   ) : (
     <span>{label}</span>
