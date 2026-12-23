@@ -110,14 +110,21 @@ export function MedallionDecor() {
   )
 }
 
-/** Grande goutte sauge avec bouquet d'iris, pour la section savoir-faire. viewBox 0 0 400 440. */
+const DROP = 'M200 430C90 430 10 350 10 240 10 130 90 60 200 40c70-14 130-14 190-34-20 60-24 110-10 170 20 90 2 160-40 200-40 36-90 54-140 54z'
+
+/** Grande goutte verte d'où pousse un bouquet d'iris, pour la section savoir-faire. viewBox 0 0 400 440. */
 export function Teardrop() {
   return (
     <svg className="teardrop" viewBox="0 0 400 440" aria-hidden="true">
-      <path d="M200 430C90 430 10 350 10 240 10 130 90 60 200 40c70-14 130-14 190-34-20 60-24 110-10 170 20 90 2 160-40 200-40 36-90 54-140 54z" className="o-bg" />
-      <path d="M200 430C90 430 10 350 10 240 10 130 90 60 200 40c70-14 130-14 190-34-20 60-24 110-10 170 20 90 2 160-40 200-40 36-90 54-140 54z" className="o-line" />
-      <path d="M200 440C84 440 0 356 0 240 0 122 84 50 198 30c72-12 128-14 196-30" className="o-line o-thin" />
-      <SprayArt kind="iris" x={48} y={96} s={1.08} />
+      <clipPath id="teardrop-clip"><path d={DROP} /></clipPath>
+      <path d={DROP} className="o-bg" />
+      {/* Les tiges passent sous le bord : la goutte les recoupe, le filet est tracé par-dessus. */}
+      <g clipPath="url(#teardrop-clip)" className="on-dark">
+        <SprayArt kind="iris" x={80} y={80} s={1.15} />
+      </g>
+      <path d={DROP} className="o-line" />
+      <path d="M254 434Q228 440 200 440C84 440 0 356 0 240 0 122 84 50 198 30c72-12 128-14 196-30" className="o-line o-thin" />
+      <circle cx="254" cy="434" r="3" className="o-dot" />
     </svg>
   )
 }
