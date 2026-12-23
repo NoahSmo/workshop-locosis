@@ -1,6 +1,6 @@
 /* ——— accueil : savoir-faire, atelier et carnet ——— */
 .craft { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.teardrop { width: 100%; max-width: 460px; justify-self: center; position: relative; z-index: 2; }
+.teardrop { overflow: visible; width: 100%; max-width: 460px; justify-self: center; position: relative; z-index: 2; }
 .craft__body { position: relative; z-index: 2; }
 .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .split > div { position: relative; z-index: 2; }
