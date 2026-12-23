@@ -15,6 +15,39 @@ pnpm dev                      # http://localhost:3000 — admin : /admin
 
 Après modification d'une collection : `pnpm payload migrate:create <nom>` puis commit du fichier généré dans `src/migrations/`.
 
+## Design system
+
+`pnpm dev`, puis http://localhost:3000/design-system : tous les jetons et composants (page absente en production).
+
+- `src/styles/tokens.css` : couleurs, typographie, espaces, ombres. Seul endroit où écrire une couleur brute.
+- `src/styles/components/` : une feuille par composant, importée dans `src/styles/index.css` (l'ordre compte).
+- `src/components/ui/` : composants d'interface. `layout/` : en-tête, pied de page, sections. `ornaments/` : motifs SVG. `home/` : sections de l'accueil.
+- Surface sombre : ajouter la classe `on-dark`, les ornements s'adaptent.
+- Nouveau composant : fichier dans `ui/`, feuille dans `styles/components/`, exemple dans `design-system/page.tsx`.
+
+`pnpm test:int` vérifie les couleurs brutes, les jetons inconnus et les contrastes.
+
+## Photos de clients
+
+Les images jointes au formulaire vont dans la collection « Photos de clients » (`inquiry-files`), dans un dossier à part (`PRIVATE_MEDIA_DIR`, `media-private` par défaut), lisibles seulement une fois connecté à l'admin. Ne pas les reprendre dans « Médias », qui est public.
+
+## Référencement
+
+- `src/lib/seo.ts` : titres, descriptions, adresses canoniques, partage et données structurées. Toute nouvelle page passe par `pageMetadata()`.
+- `src/lib/categories.ts` : titre et texte de chaque page de catégorie (`/realisations/categorie/…`).
+- `src/app/robots.ts` et `sitemap.ts` : générés à partir du contenu publié.
+- Un contrôle qui doit répondre 404 se place dans un `layout.tsx`, au-dessus du `loading.tsx` : sinon la page répond 200.
+- `NEXT_PUBLIC_SITE_URL` est figée au build ; l'autre variante (avec ou sans `www`) y redirige.
+
+À faire dans l'admin et chez Google :
+
+1. Remplacer les réalisations de démonstration par de vraies photos, avec un résumé et un texte alternatif précis pour chacune.
+2. Réglages du site : ville, email public, réseaux sociaux, image d'accueil, texte « À propos ».
+3. [Search Console](https://search.google.com/search-console) : valider le domaine (DNS, ou code à coller dans les réglages), puis envoyer `sitemap.xml`.
+4. Créer la fiche Google Business Profile de l'atelier et y mettre le lien du site.
+
+Chaque réalisation et chaque costume a un bloc « Référencement » facultatif pour choisir son titre et sa description Google.
+
 ## Production (VPS)
 
 Prérequis : Docker + plugin compose, DNS `A` du domaine (et `www`) vers l'IP du VPS.
@@ -63,7 +96,7 @@ make ps                       # état des conteneurs
 
 ### Sauvegardes
 
-`deploy/backup.sh` : dump Postgres + archive des photos dans `backups/`, rotation 14 jours.
+`deploy/backup.sh` : dump Postgres + archives des photos (site et clients) dans `backups/`, rotation 14 jours.
 
 ```sh
 crontab -e

@@ -1,0 +1,9 @@
+/* ——— médaillon : image ronde cerclée d'or et de fleurs ——— */
+.medallion-frame { position: relative; aspect-ratio: 1; width: 100%; max-width: 480px; justify-self: center; align-self: center; }
+.medallion { position: absolute; inset: 4.6%; border-radius: 50%; overflow: hidden; background: var(--sage); }
+.medallion img, .medallion .illus { width: 100%; height: 100%; object-fit: cover; }
+.medallion-decor { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .whip { stroke-dasharray: 1; animation: draw 2.4s var(--ease) 0.2s both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}

@@ -1,4 +1,4 @@
-import { FormSkeleton } from '@/components/Skeleton'
+import { FormSkeleton } from '@/components/ui/Skeleton'
 
 export default function Loading() {
   return <FormSkeleton />

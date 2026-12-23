@@ -12,6 +12,8 @@ FROM base AS tools
 ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Propriétaire = utilisateur de l'app : les volumes, créés ici en premier, en héritent.
+RUN mkdir -p media media-private && chown 1001:1001 media media-private
 
 FROM tools AS builder
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -23,9 +25,9 @@ RUN pnpm run build
 
 FROM node:22.23.5-alpine AS runner
 WORKDIR /app
-ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 MEDIA_DIR=/app/media
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 MEDIA_DIR=/app/media PRIVATE_MEDIA_DIR=/app/media-private
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs \
- && mkdir -p /app/media && chown nextjs:nodejs /app/media
+ && mkdir -p /app/media /app/media-private && chown nextjs:nodejs /app/media /app/media-private
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static

@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdmin } from '../lib/access'
 import { slugFrom } from '../lib/slug'
 import { makingTimeFields } from '../lib/makingTime'
+import { seoFields } from '../lib/seoFields'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -60,5 +61,6 @@ export const Projects: CollectionConfig = {
     },
     { name: 'summary', type: 'textarea', label: 'Résumé court' },
     { name: 'description', type: 'richText', label: 'Description détaillée' },
+    ...seoFields,
   ],
 }

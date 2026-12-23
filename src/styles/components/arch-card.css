@@ -1,0 +1,35 @@
+/* ——— cartes arquées ———
+   Pas de boîte : la fenêtre en plein cintre est la carte. Chaque <a> est un conteneur, 50cqi = demi-largeur ;
+   le filet d'or est un outline décalé, qui épouse le rayon. */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2.6rem, 4vw, 3.6rem) clamp(1.6rem, 3vw, 2.8rem); position: relative; z-index: 2; }
+.title-orn + .cards { margin-top: 2.4rem; }
+.arch-card { position: relative; container-type: inline-size; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.arch-card:focus-visible { outline: none; }
+.arch-card__img {
+  position: relative; display: block; margin: 6px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--sage);
+  border-radius: calc(50cqi - 6px) calc(50cqi - 6px) 0 0;
+  outline: 1px solid var(--line); outline-offset: 5px;
+  transition: outline-color 0.3s var(--ease-out), outline-offset 0.4s var(--ease);
+}
+.arch-card__img img, .arch-card__img .illus { width: 100%; height: 100%; object-fit: cover; transition: scale 0.7s var(--ease); }
+.arch-card:hover .arch-card__img { outline-color: var(--gold); outline-offset: 3px; }
+.arch-card:hover .arch-card__img img { scale: 1.04; }
+.arch-card:focus-visible .arch-card__img { outline: 2px solid var(--forest); outline-offset: 4px; }
+.arch-card__body { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 1.3rem 0.4rem 0; text-align: center; }
+.arch-card__title { font-size: clamp(1.3rem, 1.6vw, 1.55rem); text-wrap: balance; transition: color 0.2s var(--ease-out); }
+.arch-card:hover .arch-card__title { color: var(--bronze); }
+.arch-card__caption { font-style: italic; color: var(--ink-soft); font-size: var(--text-md); }
+.arch-card__note { margin-top: 0.2rem; font-style: italic; font-size: var(--text-md); color: var(--mauve); }
+@media (prefers-reduced-motion: no-preference) {
+  .arch-card { animation: rise 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+  @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+}
+@media (max-width: 1080px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-inline: auto; }
+}
+@media (max-width: 600px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 1rem; max-width: none; }
+  .arch-card__body { padding-top: 0.9rem; }
+  .arch-card__title { font-size: var(--text-lg); }
+  .arch-card__caption, .arch-card__note { font-size: var(--text-sm); }
+}

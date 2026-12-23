@@ -1,4 +1,4 @@
-import { DetailSkeleton } from '@/components/Skeleton'
+import { DetailSkeleton } from '@/components/ui/Skeleton'
 
 export default function Loading() {
   return <DetailSkeleton rows={4} />

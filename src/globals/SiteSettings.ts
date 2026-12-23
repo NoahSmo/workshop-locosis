@@ -36,6 +36,7 @@ export const SiteSettings: GlobalConfig = {
       defaultValue: false,
       admin: { description: 'Coche quand tu es prêt à lancer la location. Sinon la page reste invisible.' },
     },
+    { name: 'googleVerification', type: 'text', label: 'Code Google Search Console', admin: { description: 'Valeur « content » de la balise google-site-verification, si le site est validé par balise.' } },
     { name: 'legalName', type: 'text', label: 'Raison sociale / nom légal' },
     { name: 'siret', type: 'text', label: 'SIRET' },
     { name: 'legalAddress', type: 'text', label: 'Adresse légale' },

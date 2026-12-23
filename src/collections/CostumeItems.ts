@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdmin } from '../lib/access'
 import { slugFrom } from '../lib/slug'
 import { makingTimeFields } from '../lib/makingTime'
+import { seoFields } from '../lib/seoFields'
 
 export const CostumeItems: CollectionConfig = {
   slug: 'costume-items',
@@ -54,5 +55,6 @@ export const CostumeItems: CollectionConfig = {
     { name: 'pricePerDay', type: 'number', label: 'Prix / jour (€)' },
     { name: 'deposit', type: 'number', label: 'Caution (€)' },
     { name: 'description', type: 'textarea', label: 'Description' },
+    ...seoFields,
   ],
 }

@@ -1,19 +1,47 @@
 import type { Metadata } from 'next'
 import { InquiryForm } from '@/components/InquiryForm'
-import { Flourish, Panel } from '@/components/ornaments'
+import { Panel } from '@/components/layout/Panel'
+import { Faq } from '@/components/ui/Faq'
+import { OrnateTitle } from '@/components/ui/OrnateTitle'
+import { PageHeader } from '@/components/ui/PageHeader'
+import { getCostumes, getSettings } from '@/lib/data'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Proposer un projet' }
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings()
+  return pageMetadata({
+    title: `Commander un costume sur mesure${s.location ? `, ${s.location}` : ''}`,
+    description: "Décrivez le costume que vous imaginez : époque, usage, tailles, budget. Première piste et ordre de prix sous quelques jours, devis gratuit et sans engagement.",
+    path: '/commande',
+  })
+}
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string; email?: string }> }) {
-  const { type, email } = await searchParams
+/** Reprend ce que le site annonce déjà ailleurs (étapes de l'accueil, mentions légales). */
+const QUESTIONS = [
+  { q: 'Le devis est-il payant ?', a: "Non. Le devis est gratuit et sans engagement : je dessine la pièce, propose les matières et chiffre le travail avant toute commande." },
+  { q: 'Que faut-il indiquer dans la demande ?', a: "L'époque ou l'univers, l'usage prévu, les tailles, les couleurs, la date souhaitée et un budget indicatif. Des images d'inspiration aident beaucoup." },
+  { q: "Combien d'essayages faut-il prévoir ?", a: 'Un ou deux, selon la pièce. Le patron est tracé à vos mesures.' },
+  { q: 'Comment récupérer le costume ?', a: "En main propre ou par envoi, avec ses conseils d'entretien." },
+  { q: 'Faites-vous des retouches ?', a: 'Oui. Choisissez « Retouche ou réparation » dans le formulaire et décrivez la pièce, si possible avec des photos.' },
+  { q: 'Qui voit les photos que je joins ?', a: "Moi seulement. Elles servent à préparer la réponse et ne sont jamais publiées sur le site." },
+]
+
+type Props = { searchParams: Promise<{ type?: string; email?: string; costume?: string }> }
+
+export default async function Page({ searchParams }: Props) {
+  const [{ type, email, costume }, costumes] = await Promise.all([searchParams, getCostumes()])
   return (
-    <Panel className="panel--top page">
-      <header className="page__head">
-        <h1>Proposer un projet</h1>
-        <Flourish />
-        <p>Décrivez la pièce que vous imaginez. Plus la demande est précise, plus ma première réponse le sera. Réponse sous quelques jours.</p>
-      </header>
-      <InquiryForm defaultType={type} defaultEmail={email} />
-    </Panel>
+    <>
+      <Panel top page>
+        <PageHeader title="Proposer un projet">
+          Décrivez la pièce que vous imaginez. Plus la demande est précise, plus ma première réponse le sera. Réponse sous quelques jours.
+        </PageHeader>
+        <InquiryForm defaultType={type} defaultEmail={email} defaultCostume={costume} costumes={costumes.flatMap((c) => (c.slug ? [{ slug: c.slug, name: c.name }] : []))} />
+      </Panel>
+      <Panel page>
+        <OrnateTitle>Questions fréquentes</OrnateTitle>
+        <Faq items={QUESTIONS} />
+      </Panel>
+    </>
   )
 }

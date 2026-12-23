@@ -1,0 +1,5 @@
+/* ——— fiche technique ——— */
+.specs { margin: 0.8rem 0 2rem; }
+.specs div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line-soft); }
+.specs dt { color: var(--ink-soft); font-style: italic; }
+.specs dd { text-align: right; font-variant-numeric: tabular-nums; }

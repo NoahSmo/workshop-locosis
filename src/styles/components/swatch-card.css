@@ -1,0 +1,43 @@
+/* ——— échantillons ——— */
+/* Carnet : échantillons coupés aux ciseaux cranteurs, piqués et épinglés sur la page.
+   Crans haut/bas sur .mini__cut, gauche/droite sur .mini__img : deux masques simples au lieu d'une composition. */
+.minis { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2rem); margin-top: 2rem; }
+.minis li { container-type: inline-size; }
+.mini { --t: 7px; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; text-decoration: none; text-align: center; }
+.mini__swatch { position: relative; width: 100%; rotate: -2.4deg; filter: var(--drop); transition: rotate 0.5s var(--ease), translate 0.5s var(--ease); }
+.minis li:nth-child(2) .mini__swatch { rotate: 1.8deg; }
+.minis li:nth-child(3) .mini__swatch { rotate: -1.1deg; }
+.mini:hover .mini__swatch { rotate: 0deg; translate: 0 -4px; }
+.mini__cut {
+  display: block;
+  --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--t) 51% repeat-x,
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--t) 51% repeat-x;
+  -webkit-mask: var(--zz); mask: var(--zz);
+}
+.mini__img {
+  position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: var(--sage);
+  --zz: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% var(--t) repeat-y,
+        conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% var(--t) repeat-y;
+  -webkit-mask: var(--zz); mask: var(--zz);
+}
+/* surpiqûre */
+.mini__img::after { content: ''; position: absolute; z-index: 1; inset: 11px; border: 1.5px dashed var(--veil); pointer-events: none; }
+.mini__img img, .mini__img .illus { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s var(--ease); }
+.mini:hover .mini__img img { scale: 1.05; }
+.mini__pin { position: absolute; z-index: 2; top: -13px; left: -9px; width: clamp(44px, 26cqi, 60px); overflow: visible; filter: drop-shadow(1px 2px 1.5px var(--shade)); }
+.pin__edge { fill: none; stroke: var(--steel); stroke-width: 2.8; stroke-linecap: round; }
+.pin__shaft { fill: none; stroke: var(--steel-light); stroke-width: 1.3; stroke-linecap: round; }
+.pin__head { fill: var(--mauve); }
+.minis li:nth-child(2) .pin__head { fill: var(--ochre); }
+.minis li:nth-child(3) .pin__head { fill: var(--forest-mid); }
+.pin__shine { fill: var(--veil); }
+.mini__title { font-family: var(--font-title); color: var(--forest); font-size: var(--text-lg); line-height: 1.15; margin-top: 1rem; text-wrap: balance; transition: color 0.2s var(--ease-out); }
+.mini:hover .mini__title { color: var(--bronze); }
+.mini__date { font-style: italic; font-size: var(--text-sm); color: var(--ink-soft); }
+@media (max-width: 600px) {
+  .minis { gap: 0.6rem; }
+  .mini__title { font-size: var(--text-sm); }
+  .mini__date { font-size: 0.85rem; }
+  .mini { --t: 6px; }
+  .mini__img::after { inset: 8px; }
+}

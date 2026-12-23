@@ -1,0 +1,13 @@
+/* ——— questions fréquentes ——— */
+.faq { max-width: 780px; margin: 1.6rem auto 0; border-top: 1px solid var(--line-soft); }
+.faq details { border-bottom: 1px solid var(--line-soft); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; padding: 0.6rem 0; font-weight: 600; color: var(--forest); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+/* Même chevron que les listes déroulantes, retourné quand la réponse est ouverte. */
+.faq summary::after { content: ''; flex: none; width: 16px; height: 10px; margin-right: 4px; background: var(--icon-chevron) no-repeat center / contain; }
+.faq details[open] summary::after { rotate: 180deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq summary::after { transition: rotate 0.3s var(--ease-out); }
+}
+.faq summary:hover { color: var(--bronze); }
+.faq details p { max-width: 62ch; padding-bottom: 1.2rem; color: var(--ink-soft); }

@@ -42,6 +42,9 @@ next-env.d.ts
 
 /media
 
+# photos de clients : privées
+/media-private
+
 # Playwright
 node_modules/
 /test-results/
