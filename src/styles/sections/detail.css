@@ -1,20 +1,15 @@
 /* ——— fiche détaillée et page atelier ——— */
 .detail, .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .about { grid-template-columns: 1.1fr 0.9fr; }
-.detail__visual { position: relative; padding-inline: 14%; }
-.detail__arch { position: relative; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; background: var(--sage); box-shadow: var(--halo), var(--lift); margin: 10px; }
-.detail__arch img, .detail__arch .illus { width: 100%; height: 100%; object-fit: cover; }
-.detail__spray { position: absolute; bottom: -3%; width: 21%; height: auto; z-index: 2; pointer-events: none; }
-.detail__spray--l { left: -5%; }
-.detail__spray--r { right: -5%; width: 17%; }
+.detail__visual { width: 100%; max-width: 520px; }
 .detail__text h1, .about__text h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
 .detail__text .flourish, .about__text .flourish { margin: 1.1rem 0 1.4rem; }
 .detail__lede { font-size: var(--text-lead); }
 .about__text .prose { margin-bottom: 2rem; }
-.about__visual { margin-block: 3rem; max-width: 440px; }
+.about__visual { width: 100%; max-width: 460px; justify-self: end; }
 .detail__action { margin-top: 2rem; }
 @media (max-width: 900px) {
   .detail, .about { grid-template-columns: 1fr; }
-  .about__visual { order: -1; max-width: 320px; margin-block: 1.5rem 2.5rem; }
+  .about__visual { order: -1; justify-self: center; max-width: 320px; margin-block: 1.5rem 2.5rem; }
   .detail__visual { max-width: 380px; width: 100%; justify-self: center; }
 }

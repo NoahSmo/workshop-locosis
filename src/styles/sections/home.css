@@ -1,7 +1,16 @@
 /* ——— accueil : savoir-faire, atelier et carnet ——— */
-.craft { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.teardrop { overflow: visible; width: 100%; max-width: 460px; justify-self: center; position: relative; z-index: 2; }
-.craft__body { position: relative; z-index: 2; }
+/* Panneau vert : le vitrail à gauche, les étapes à droite, alignés sur les marges de la feuille. */
+.craft { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; margin-inline: var(--inset); padding-inline: calc(var(--pad-x) - var(--inset)); padding-block: calc(var(--pad-y) + 40px); background: var(--forest); color: var(--ivory);
+  mask: var(--shape-wave) top / 100% 64px no-repeat, var(--shape-wave-end) bottom / 100% 64px no-repeat, linear-gradient(#000 0 0) center / 100% calc(100% - 126px) no-repeat; }
+.craft .vitrail { width: 100%; max-width: 430px; }
+.craft h2 { color: var(--gold-light); }
+.craft h3 { color: var(--ivory); }
+.craft .steps__num { color: var(--gold-light); }
+.craft .steps p { color: var(--mist); }
+.craft .steps li + li { border-top-color: var(--line-on-dark-soft); }
+.craft .steps + a { color: var(--gold-light); }
+/* Un aplat ou le filet des spécialités sépare déjà : pas de filet en plus. */
+.hero + .panel::before, .panel + .craft::before, .craft + .panel::before { content: none; }
 .split { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .split > div { position: relative; z-index: 2; }
 .split h2 { font-size: clamp(1.7rem, 2.4vw, 2.2rem); }
@@ -11,7 +20,7 @@
   .split { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 900px) {
-  .craft { grid-template-columns: 1fr; }
-  .teardrop { max-width: 300px; }
+  .craft { grid-template-columns: minmax(0, 1fr); }
+  .craft .vitrail { max-width: 300px; justify-self: center; }
   .split { grid-template-columns: 1fr; gap: 2.5rem; }
 }

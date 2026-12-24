@@ -32,7 +32,6 @@ export default async function Page({ params }: Props) {
       <Panel top page>
         <JsonLd data={costumeJsonLd(c)} />
         <DetailLayout
-          slug={c.slug}
           title={c.name}
           trail={[{ href: '/catalogue', label: 'Location' }]}
           image={cover}

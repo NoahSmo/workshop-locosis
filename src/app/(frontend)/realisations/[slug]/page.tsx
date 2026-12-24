@@ -38,7 +38,6 @@ export default async function Page({ params }: Props) {
       <Panel top page>
         <JsonLd data={projectJsonLd(p)} />
         <DetailLayout
-          slug={p.slug}
           title={p.title}
           trail={[
             { href: '/realisations', label: 'Réalisations' },

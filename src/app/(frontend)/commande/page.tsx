@@ -3,7 +3,8 @@ import { InquiryForm } from '@/components/InquiryForm'
 import { Panel } from '@/components/layout/Panel'
 import { Faq } from '@/components/ui/Faq'
 import { OrnateTitle } from '@/components/ui/OrnateTitle'
-import { PageHeader } from '@/components/ui/PageHeader'
+import { Flourish } from '@/components/ornaments'
+import { Steps } from '@/components/ui/Steps'
 import { getCostumes, getSettings } from '@/lib/data'
 import { pageMetadata } from '@/lib/seo'
 
@@ -15,6 +16,13 @@ export async function generateMetadata(): Promise<Metadata> {
     path: '/commande',
   })
 }
+
+/** La suite, une fois la demande envoyée. */
+const NEXT = [
+  { title: 'Première réponse', text: 'Sous quelques jours, avec une première piste et un ordre de prix.' },
+  { title: 'Croquis et devis', text: 'Je dessine la pièce et chiffre le travail. Gratuit, sans engagement.' },
+  { title: 'Patron et couture', text: 'À vos mesures, avec un ou deux essayages.' },
+]
 
 /** Reprend ce que le site annonce déjà ailleurs (étapes de l'accueil, mentions légales). */
 const QUESTIONS = [
@@ -33,10 +41,18 @@ export default async function Page({ searchParams }: Props) {
   return (
     <>
       <Panel top page>
-        <PageHeader title="Proposer un projet">
-          Décrivez la pièce que vous imaginez. Plus la demande est précise, plus ma première réponse le sera. Réponse sous quelques jours.
-        </PageHeader>
-        <InquiryForm defaultType={type} defaultEmail={email} defaultCostume={costume} costumes={costumes.flatMap((c) => (c.slug ? [{ slug: c.slug, name: c.name }] : []))} />
+        <div className="order">
+          <header className="order__head">
+            <h1>Proposer un projet</h1>
+            <Flourish />
+            <p>Décrivez la pièce que vous imaginez. Plus la demande est précise, plus ma première réponse le sera.</p>
+          </header>
+          <InquiryForm defaultType={type} defaultEmail={email} defaultCostume={costume} costumes={costumes.flatMap((c) => (c.slug ? [{ slug: c.slug, name: c.name }] : []))} />
+          <aside className="order__next">
+            <h2>Et ensuite ?</h2>
+            <Steps steps={NEXT} />
+          </aside>
+        </div>
       </Panel>
       <Panel page>
         <OrnateTitle>Questions fréquentes</OrnateTitle>
