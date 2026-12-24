@@ -41,19 +41,26 @@
   --shade: rgb(58 41 29 / 0.35);
   --focus-halo: rgb(53 85 58 / 0.18);
 
-  /* Double filet doré : 1px franc, intervalle de la couleur du fond (--ring-gap), second filet adouci.
-     Le premier ombrage est peint au-dessus : l'intervalle doit être opaque, sinon le second filet remplit toute la bande. */
-  --ring: inset 0 0 0 1px var(--gold), inset 0 0 0 6px var(--ring-gap, var(--ivory)), inset 0 0 0 7px var(--line);
-  --halo: 0 0 0 1px var(--gold), 0 0 0 8px var(--cream), 0 0 0 9px var(--gold);
   --lift-sm: 0 1px 1px rgb(58 41 29 / 0.04), 0 6px 18px -10px rgb(58 41 29 / 0.25);
   --lift: 0 2px 4px rgb(58 41 29 / 0.05), 0 18px 36px -16px rgb(58 41 29 / 0.38);
   --drop: drop-shadow(0 8px 10px rgb(58 41 29 / 0.16));
 
-  /* ——— ornements SVG : une surface sombre (.on-dark) redéfinit ces quatre jetons ——— */
+  /* ——— ornements SVG : une surface sombre (.on-dark) redéfinit ces deux jetons ——— */
   --orn-line: var(--gold);
   --orn-fill: var(--gold);
-  --orn-stem: var(--sage);
-  --orn-leaf-line: var(--forest);
+
+  /* ——— formes : aucune surface à angle droit ———
+     --radius : pétale, deux angles vifs et deux angles ronds (boutons, champs, puces).
+     --shape-* : silhouettes des photos (masques). RIM et WINDOW de planches.tsx reprennent ces tracés.
+     --whip : filet « coup de fouet » en neuf tranches de 120, à poser en border-image. */
+  --shape-rim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M200 495C146 495 108 484 62 495C22 503 2 478 11 442C22 400 34 372 28 322C22 276 4 246 4 188C4 78 88 4 200 4S396 78 396 188C396 246 378 276 372 322C366 372 378 400 389 442C398 478 378 503 338 495C292 484 254 495 200 495Z'/%3E%3C/svg%3E");
+  --shape-window: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500' preserveAspectRatio='none'%3E%3Cpath d='M200 470C152 470 112 460 72 468C44 474 32 462 38 438C48 398 60 372 54 320C48 272 30 244 30 190C30 94 104 30 200 30S370 94 370 190C370 244 352 272 346 320C340 372 352 398 362 438C368 462 356 474 328 468C288 460 248 470 200 470Z'/%3E%3C/svg%3E");
+  --shape-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V40C180 4 330 0 520 18C700 35 820 52 960 40C1100 28 1160 8 1200 4V64Z'/%3E%3C/svg%3E");
+  --shape-wave-end: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cpath transform='matrix(-1 0 0 -1 1200 64)' d='M0 64V40C180 4 330 0 520 18C700 35 820 52 960 40C1100 28 1160 8 1200 4V64Z'/%3E%3C/svg%3E");
+  --whip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' width='300' height='300'%3E%3Cg fill='none' stroke='%23a87a42' stroke-width='1.4'%3E%3Cpath id='c' d='M120 1C84 1 66 2 50 12C32 23 28 44 41 50C51 54 59 44 53 37C49 32 42 35 43 40M1 120C1 78 3 50 17 31C28 16 46 9 74 9C92 9 104 6 120 1'/%3E%3Cuse href='%23c' transform='matrix(-1 0 0 1 300 0)'/%3E%3Cuse href='%23c' transform='matrix(1 0 0 -1 0 300)'/%3E%3Cuse href='%23c' transform='matrix(-1 0 0 -1 300 300)'/%3E%3Cpath d='M120 1H180M120 299H180M1 120V180M299 120V180'/%3E%3C/g%3E%3C/svg%3E");
+  --whip-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' width='300' height='300'%3E%3Cg fill='none' stroke='%23ddd08a' stroke-width='1.4'%3E%3Cpath id='c' d='M120 1C84 1 66 2 50 12C32 23 28 44 41 50C51 54 59 44 53 37C49 32 42 35 43 40M1 120C1 78 3 50 17 31C28 16 46 9 74 9C92 9 104 6 120 1'/%3E%3Cuse href='%23c' transform='matrix(-1 0 0 1 300 0)'/%3E%3Cuse href='%23c' transform='matrix(1 0 0 -1 0 300)'/%3E%3Cuse href='%23c' transform='matrix(-1 0 0 -1 300 300)'/%3E%3Cpath d='M120 1H180M120 299H180M1 120V180M299 120V180'/%3E%3C/g%3E%3C/svg%3E");
+  --whip-size: 120px;
+  --curve: 64px;
 
   /* ——— icônes des commandes, au trait bronze (une image de fond n'hérite pas de la couleur) ——— */
   --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' fill='none' stroke='%237e5734' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.8C4.3 3 6.4 5 8 8.2 9.6 5 11.7 3 14.5 1.8'/%3E%3C/svg%3E");
@@ -75,16 +82,15 @@
   --track-caps: 0.16em;
 
   /* ——— forme, espace, mouvement ——— */
-  --radius: 3px;
-  /* Cadre de page : filet intérieur à --inset, interrompu aux angles sur --notch (encoche des ornements). */
+  --radius: 3px 1.35rem;
+  /* Cadre de page : filet intérieur à --inset du bord. */
   --inset: 10px;
-  --notch: 22px;
-  --header-h: clamp(150px, 15vw, 190px);
-  --pad-y: clamp(3rem, 6vw, 5.5rem);
+  --header-h: clamp(130px, 11vw, 150px);
+  --pad-y: clamp(3rem, 5vw, 4.5rem);
   --pad-x: clamp(1.5rem, 6.5vw, 6rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 @media (max-width: 900px) {
-  :root { --header-h: 0px; --inset: 7px; --notch: 15px; }
+  :root { --header-h: 0px; --inset: 7px; --whip-size: 78px; --curve: 42px; }
 }

@@ -1,5 +1,5 @@
 /* ——— fil d'Ariane ——— */
 .crumbs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.9rem; font-style: italic; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .crumbs a, .crumbs span { min-height: 44px; display: inline-flex; align-items: center; }
-.crumbs > * + *::before { content: ''; width: 6px; height: 6px; margin-right: 0.9rem; background: var(--gold); rotate: 45deg; opacity: 0.7; }
+.crumbs > * + *::before { content: ''; width: 6px; height: 6px; margin-right: 0.9rem; border-radius: 0 50% 50%; background: var(--gold); rotate: 45deg; opacity: 0.7; }
 .crumbs span { color: var(--ink-soft); }

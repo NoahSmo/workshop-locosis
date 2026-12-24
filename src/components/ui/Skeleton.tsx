@@ -1,6 +1,6 @@
 /**
  * Squelettes de chargement (loading.tsx) : reprennent la mise en page réelle
- * (grilles, arches, médaillons) pour éviter tout saut quand le contenu arrive.
+ * (grilles, baies) pour éviter tout saut quand le contenu arrive.
  */
 import type { CSSProperties, ReactNode } from 'react'
 import { Flourish } from '@/components/ornaments'
@@ -49,7 +49,7 @@ export function CardsSkeleton({ count = 8 }: { count?: number }) {
       <CardGrid>
         {Array.from({ length: count }, (_, i) => (
           <div key={i} className="skel-card">
-            <Bone className="skel-card__img" />
+            <Bone className="bone--bay" />
             <span className="skel-card__body">
               <Bone className="bone--h3" w="70%" />
               <Bone w="45%" />
@@ -67,7 +67,7 @@ export function DetailSkeleton({ rows = 5 }: { rows?: number }) {
     <Sheet>
       <div className="crumbs"><Bone w="7rem" /><Bone w="9rem" /></div>
       <div className="detail">
-        <div className="detail__visual"><Bone className="detail__arch" /></div>
+        <div className="detail__visual"><Bone className="bone--bay" /></div>
         <div className="detail__text">
           <Bone className="bone--h1" w="80%" />
           <Flourish />
@@ -82,7 +82,7 @@ export function DetailSkeleton({ rows = 5 }: { rows?: number }) {
   )
 }
 
-/** Accueil : titre et médaillon du héros. */
+/** Accueil : titre et baie du héros. */
 export function HeroSkeleton() {
   return (
     <Panel top className="hero skel">
@@ -93,7 +93,7 @@ export function HeroSkeleton() {
           <Bone className="bone--h1" w="70%" />
           <Flourish />
         </div>
-        <div className="medallion-frame hero__visual"><Bone className="medallion" /></div>
+        <Bone className="bone--bay hero__visual" />
         <div className="hero__copy">
           <Lines n={3} last="50%" />
           <Bone className="bone--btn" />
@@ -103,7 +103,7 @@ export function HeroSkeleton() {
   )
 }
 
-/** Page « L'atelier » : texte à gauche, médaillon à droite. */
+/** Page « L'atelier » : texte à gauche, baie à droite. */
 export function AboutSkeleton() {
   return (
     <Sheet>
@@ -115,7 +115,7 @@ export function AboutSkeleton() {
           <Lines n={3} last="40%" />
           <Bone className="bone--btn" />
         </div>
-        <div className="medallion-frame about__visual"><Bone className="medallion" /></div>
+        <Bone className="bone--bay about__visual" />
       </div>
     </Sheet>
   )
@@ -142,16 +142,16 @@ export function ProseSkeleton() {
 export function FormSkeleton() {
   return (
     <Sheet>
-      <Head intro />
-      <div className="form">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="row2">
-            <span className="skel-field"><Bone w="40%" /><Bone className="bone--input" /></span>
-            <span className="skel-field"><Bone w="35%" /><Bone className="bone--input" /></span>
+      <div className="order">
+        <div className="order__head"><Bone className="bone--h1" w="80%" /><Flourish /><Lines n={3} /></div>
+        <div className="form">
+          <div className="form__section">
+            <Bone className="bone--h2" w="40%" />
+            <div className="row2">{[0, 1, 2, 3].map((i) => <Bone key={i} className="bone--input" />)}</div>
+            <span className="skel-field"><Bone w="30%" /><Bone className="bone--input" /></span>
+            <span className="skel-field"><Bone w="30%" /><Bone className="bone--input bone--area" /></span>
           </div>
-        ))}
-        <span className="skel-field"><Bone w="30%" /><Bone className="bone--input bone--area" /></span>
-        <Bone className="bone--btn" />
+        </div>
       </div>
     </Sheet>
   )

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { InquiryForm } from '@/components/InquiryForm'
 import { Panel } from '@/components/layout/Panel'
-import { Emblem, Flourish, SocialIcon, Spray } from '@/components/ornaments'
+import { Bay, Emblem, Flourish, Frieze, IrisSpray, SocialIcon, StainedGlass } from '@/components/ornaments'
 import { ArchCard, CardGrid } from '@/components/ui/ArchCard'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Button, CapsLink } from '@/components/ui/Button'
@@ -12,7 +12,7 @@ import { Faq } from '@/components/ui/Faq'
 import { SelectField, TextArea, TextField } from '@/components/ui/Field'
 import { FilterChips } from '@/components/ui/FilterChips'
 import { InlineEmailForm } from '@/components/ui/InlineEmailForm'
-import { Medallion } from '@/components/ui/Medallion'
+import { MediaImage } from '@/components/ui/MediaImage'
 import { OrnateTitle } from '@/components/ui/OrnateTitle'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { PromiseTags } from '@/components/ui/PromiseTags'
@@ -32,7 +32,7 @@ const COLORS = {
 }
 const TITLES = ['title-lg', 'title-md', 'title-sm']
 const TEXTS = ['text-lead', 'text-body', 'text-body-sm', 'text-lg', 'text-md', 'text-sm', 'text-caps']
-const SHADOWS = ['ring', 'halo', 'lift-sm', 'lift']
+const SHADOWS = ['lift-sm', 'lift']
 
 function Specimen({ name, note, children }: { name: string; note?: string; children: ReactNode }) {
   return (
@@ -65,7 +65,7 @@ export default function Page() {
         <Specimen name="Textes">
           {TEXTS.map((t) => <p key={t} style={{ fontSize: `var(--${t})` }}>--{t}</p>)}
         </Specimen>
-        <Specimen name="Filets et ombres">
+        <Specimen name="Ombres">
           <ul className="ds__shadows">{SHADOWS.map((x) => <li key={x} style={{ boxShadow: `var(--${x})` }}>--{x}</li>)}</ul>
         </Specimen>
       </Panel>
@@ -88,7 +88,7 @@ export default function Page() {
 
       <Panel page>
         <OrnateTitle>Contenu</OrnateTitle>
-        <Specimen name="ArchCard et CardGrid" note="Sans photo, le mannequin illustré prend la place de l'image.">
+        <Specimen name="ArchCard et CardGrid" note="Sans photo, une planche botanique prend la place de l'image.">
           <CardGrid>
             <ArchCard href="#" title="Robe de bal" image={null} caption="Belle Époque, 2025" level={3} />
             <ArchCard href="#" title="Pourpoint" image={null} caption="Taille M, 45 € par jour" note="Déjà loué" level={3} />
@@ -104,7 +104,7 @@ export default function Page() {
           <Steps steps={[{ title: 'Premier échange', text: 'Vous décrivez le costume.', note: 'Par le formulaire' }, { title: 'Croquis et devis', text: 'Je dessine la pièce.' }]} />
         </Specimen>
         <Specimen name="SpecList" note="Les lignes sans valeur disparaissent."><SpecList rows={[['Époque', 'Régence'], ['Matières', 'Laine, soie'], ['Année', null]]} /></Specimen>
-        <Specimen name="Medallion"><Medallion image={null} /></Specimen>
+        <Specimen name="Bay" note="Le cadre commun à toutes les photos."><div className="ds__bay"><Bay><MediaImage image={null} sizes="320px" /></Bay></div></Specimen>
         <Specimen name="Prose"><Prose><p>Un premier paragraphe de texte suivi.</p><p>Un second, avec son espacement.</p></Prose></Specimen>
         <Specimen name="Faq"><Faq items={[{ q: 'Le devis est-il payant ?', a: 'Non, il est gratuit et sans engagement.' }]} /></Specimen>
         <Specimen name="EmptyState"><EmptyState>Aucune réalisation publiée pour le moment.</EmptyState></Specimen>
@@ -127,7 +127,9 @@ export default function Page() {
         <OrnateTitle>Ornements</OrnateTitle>
         <Specimen name="Flourish"><Flourish /></Specimen>
         <Specimen name="Emblem"><div className="ds__row">{(['bobine', 'mesure', 'tissu'] as const).map((n) => <Emblem key={n} name={n} />)}</div></Specimen>
-        <Specimen name="Spray"><div className="ds__row">{(['pavot', 'glycine', 'chardon'] as const).map((k) => <Spray key={k} kind={k} className="ds__spray" />)}</div></Specimen>
+        <Specimen name="Frieze"><Frieze /></Specimen>
+        <Specimen name="StainedGlass"><div className="ds__bay"><StainedGlass /></div></Specimen>
+        <Specimen name="IrisSpray"><IrisSpray className="ds__spray" /></Specimen>
         <Specimen name="Surface sombre" note="Poser .on-dark sur la surface : les jetons --orn-* des ornements s'adaptent.">
           <div className="ds__dark on-dark">
             <Flourish />

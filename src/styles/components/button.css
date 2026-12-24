@@ -15,5 +15,5 @@
 .link-caps { display: inline-flex; align-items: center; min-height: 44px; color: var(--bronze); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.5em; }
 .link-caps:hover { color: var(--forest); }
 /* accent ocre, pour les formulaires en ligne sur fond forêt */
-.btn--accent { min-height: 48px; padding: 0 1.4rem; border-radius: 2px; background: var(--ochre); color: var(--ink); font-size: var(--text-caps); box-shadow: none; }
+.btn--accent { min-height: 48px; padding: 0 1.4rem; border-radius: var(--radius); background: var(--ochre); color: var(--ink); font-size: var(--text-caps); box-shadow: none; }
 .btn--accent:hover { background: var(--gold-light); box-shadow: none; }

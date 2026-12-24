@@ -13,9 +13,9 @@ type Props = {
   preload?: boolean
 }
 
-/** Image de l'admin qui remplit son cadre ; mannequin illustré quand il n'y a pas de photo. */
+/** Image de l'admin qui remplit son cadre ; planche botanique quand il n'y a pas de photo. */
 export function MediaImage({ image, size = 'card', sizes, alt, preload }: Props) {
   const src = mediaUrl(image, size)
-  if (!src) return <Illustration />
+  if (!src) return <Illustration sizes={sizes} preload={preload} />
   return <Image src={src} alt={alt ?? (typeof image === 'object' && image ? image.alt : '')} fill sizes={sizes} preload={preload} />
 }

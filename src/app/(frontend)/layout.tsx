@@ -1,16 +1,15 @@
 import React from 'react'
 import type { Metadata } from 'next'
-import { Macondo_Swash_Caps, Cormorant_Garamond } from 'next/font/google'
+import { Amarante, Cormorant_Garamond } from 'next/font/google'
 import '@/styles/index.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { SheetCorners } from '@/components/ornaments'
 import { JsonLd } from '@/components/JsonLd'
 import { getSettings } from '@/lib/data'
 import { siteJsonLd } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
 
-const display = Macondo_Swash_Caps({ subsets: ['latin'], weight: '400', variable: '--font-display' })
+const display = Amarante({ subsets: ['latin'], weight: '400', variable: '--font-display' })
 const body = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600'], style: ['normal', 'italic'], variable: '--font-body' })
 
 // Contenu géré dans l'admin : rendu à la demande, jamais figé au build.
@@ -36,7 +35,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="shell">
           <Header brand={s.brandName} catalogue={Boolean(s.catalogueEnabled)} />
           <main>
-            <SheetCorners />
             {children}
           </main>
           <Footer s={s} />

@@ -1,130 +1,18 @@
 /**
- * Ornements art nouveau dessinés en SVG : lys, volutes, médaillons, emblèmes.
- * Couleurs pilotées par les classes CSS (.o-*), voir src/styles/ornaments.css.
+ * Ornements : planches d'époque (planches.tsx), filets et petites icônes en SVG.
+ * Couleurs des tracés pilotées par les classes CSS (.o-*), voir src/styles/ornaments.css.
  * Sur un fond sombre, poser .on-dark sur la surface : les jetons --orn-* s'adaptent.
  */
-import { Bloom, Bud, Leaf, SprayArt } from './flowers'
+export { Bay, Frieze, Illustration, IrisSpray, StainedGlass } from './planches'
 
-export { Spray, sprayFor, SPRAY_KINDS, type SprayKind } from './flowers'
-
-/**
- * Angle du cadre, viewBox 0 0 120 120 à l'échelle 1:1 : l'origine est le coin du filet intérieur.
- * Le filet s'interrompt (masque CSS, --notch = 22px) et l'encoche concave le raccorde ;
- * palmette d'acanthe sur la diagonale, vrilles parallèles aux filets, losange dans la marge.
- */
-function Corner({ pos }: { pos: 'tl' | 'tr' | 'bl' | 'br' }) {
-  return (
-    <svg className={`corner corner--${pos}`} viewBox="0 0 120 120" aria-hidden="true">
-      <g transform="translate(0.5 0.5)">
-        <path d="M22 0A22 22 0 0 1 0 22" className="o-rule" />
-        <path d="M7 1.5l5.5 5.5-5.5 5.5-5.5-5.5z" className="o-dot" />
-        <path d="M24 13C40 7 60 7 76 11c8 2 9.5 9.5 3.5 11-4.6 1.1-6.6-3.6-2.8-5.4" className="o-line o-thin" />
-        <path d="M13 24C7 40 7 60 11 76c2 8 9.5 9.5 11 3.5 1.1-4.6-3.6-6.6-5.4-2.8" className="o-line o-thin" />
-        <g transform="translate(10 10)">
-          <path d="M16 16C27 12 41 14 52 22 40 27 27 25 16 16Z" className="o-gild" />
-          <path d="M16 16C12 27 14 41 22 52 27 40 25 27 16 16Z" className="o-gild" />
-          <path d="M16 16C31 19 44 32 48 48 32 44 19 31 16 16Z" className="o-gild" />
-          <path d="M17 17L45 45" className="o-line o-thin" />
-          <circle cx="16" cy="16" r="2.6" className="o-dot" />
-        </g>
-      </g>
-    </svg>
-  )
-}
-
-/** Angles ornés de la feuille de page (un seul cadre pour tout le contenu). */
-export function SheetCorners() {
-  return (
-    <>
-      <Corner pos="tl" />
-      <Corner pos="tr" />
-      <Corner pos="bl" />
-      <Corner pos="br" />
-    </>
-  )
-}
-
-/** Filet ornemental à nœuds, sous les titres. */
+/** Deux filets en coup de fouet et une goutte, sous les titres. */
 export function Flourish({ className = '' }: { className?: string }) {
+  const whip = 'M1 15C34 17 58 4 82 4C99 4 104 16 95 18C89 19 87 12 92 11'
   return (
-    <svg className={`flourish ${className}`} viewBox="0 0 360 24" aria-hidden="true">
-      <path d="M14 12h128M218 12h128" className="o-line" />
-      <path d="M142 12c10 0 12-8 20-8s7 9 0 9-8-6-2-6M218 12c-10 0-12 8-20 8s-7-9 0-9 8 6 2 6" className="o-line" />
-      <path d="M180 3l9 9-9 9-9-9z" className="o-gild" />
-      <circle cx="180" cy="12" r="2.4" className="o-dot" />
-      <circle cx="8" cy="12" r="5" className="o-line" />
-      <circle cx="352" cy="12" r="5" className="o-line" />
-      <circle cx="8" cy="12" r="1.6" className="o-dot" />
-      <circle cx="352" cy="12" r="1.6" className="o-dot" />
-    </svg>
-  )
-}
-
-/** Illustration de remplacement : mannequin de couture drapé, entouré de lys. */
-export function Illustration({ className = '' }: { className?: string }) {
-  return (
-    <svg className={`illus ${className}`} viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="400" height="500" className="o-bg" />
-      <path d="M0 500C60 380 40 260 120 160S330 60 400 0V500Z" className="o-wash" />
-      <g transform="translate(200 120)">
-        <path d="M-16 0h32v18c0 10 40 14 52 34-8 34-18 64-14 98 3 22 14 40 14 62H-62c0-22 11-40 14-62 4-34-6-64-14-98 12-20 52-24 52-34z" className="o-form" />
-        <path d="M-58 60c40 30 90 28 120-6M-50 120c30 30 80 40 110 20" className="o-drape" />
-        <path d="M-56 52C-90 140 -70 220 -40 300c20-30 30-60 24-110-4-40-24-80-40-138z" className="o-cloth" />
-        <path d="M0 212v80M-40 296h80" className="o-stand" />
-        <circle cx="0" cy="-4" r="7" className="o-stand" />
-      </g>
-      <g transform="translate(-30 250) scale(1.1)">
-        <path d="M100 320C104 250 112 170 124 74M118 140C138 120 152 100 162 50" className="o-stem" />
-        <Leaf x={100} y={318} r={-20} />
-        <Leaf x={104} y={316} r={26} s={0.85} />
-        <Bud x={162} y={52} r={18} s={0.9} />
-        <Bloom x={124} y={74} s={0.9} />
-      </g>
-      <g transform="translate(430 230) scale(-1.05 1.05)">
-        <path d="M100 320C104 250 112 170 124 74M108 230C92 200 80 180 70 150" className="o-stem" />
-        <Leaf x={100} y={318} r={-24} />
-        <Leaf x={106} y={300} r={40} s={0.7} />
-        <Bud x={70} y={150} r={-40} s={0.8} />
-        <Bloom x={124} y={74} s={0.8} r={10} />
-      </g>
-    </svg>
-  )
-}
-
-/** Médaillon cerclé : coup de fouet doré sur l'arc haut-gauche, lys et iris au pied. viewBox 0 0 500 500. */
-export function MedallionDecor() {
-  return (
-    <svg className="medallion-decor" viewBox="0 0 500 500" aria-hidden="true">
-      <circle cx="250" cy="250" r="244" className="o-line" />
-      <circle cx="250" cy="250" r="254" className="o-line o-thin" />
-      <path d="M262 -14A266 266 0 0 0 -14 262c-2 30 18 48 36 40 14-7 10-28-4-26-8 1-10 10-4 13" className="o-line whip" pathLength={1} />
-      <path d="M262 -14c20-14 44-14 60-2-18 12-42 12-60 2z" className="o-gild" />
-      <circle cx="262" cy="-14" r="3.4" className="o-dot" />
-      <path d="M440 330C470 260 470 160 430 90M455 230c18-10 30-24 36-44" className="o-stem" />
-      <Leaf x={470} y={300} r={-6} s={0.8} />
-      <Bud x={430} y={92} r={-24} s={0.8} />
-      <Bud x={490} y={186} r={30} s={0.6} />
-      <SprayArt kind="lys" x={330} y={300} s={1.05} />
-      <SprayArt kind="iris" x={-70} y={318} s={0.74} />
-    </svg>
-  )
-}
-
-const DROP = 'M200 430C90 430 10 350 10 240 10 130 90 60 200 40c70-14 130-14 190-34-20 60-24 110-10 170 20 90 2 160-40 200-40 36-90 54-140 54z'
-
-/** Grande goutte verte d'où pousse un bouquet d'iris, pour la section savoir-faire. viewBox 0 0 400 440. */
-export function Teardrop() {
-  return (
-    <svg className="teardrop" viewBox="0 0 400 440" aria-hidden="true">
-      <clipPath id="teardrop-clip"><path d={DROP} /></clipPath>
-      <path d={DROP} className="o-bg" />
-      {/* Les tiges passent sous le bord : la goutte les recoupe, le filet est tracé par-dessus. */}
-      <g clipPath="url(#teardrop-clip)" className="on-dark">
-        <SprayArt kind="iris" x={80} y={80} s={1.15} />
-      </g>
-      <path d={DROP} className="o-line" />
-      <path d="M254 434Q228 440 200 440C84 440 0 356 0 240 0 122 84 50 198 30c72-12 128-14 196-30" className="o-line o-thin" />
-      <circle cx="254" cy="434" r="3" className="o-dot" />
+    <svg className={`flourish ${className}`} viewBox="0 0 220 22" aria-hidden="true">
+      <path d={whip} className="o-line" />
+      <path d={whip} transform="matrix(-1 0 0 1 220 0)" className="o-line" />
+      <path d="M110 2c5 7 6 11 0 17c-6-6-5-10 0-17z" className="o-dot" />
     </svg>
   )
 }

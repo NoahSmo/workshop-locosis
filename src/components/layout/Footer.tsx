@@ -1,14 +1,13 @@
 import Link from 'next/link'
 import type { SiteSetting } from '@/payload-types'
-import { Flourish, SocialIcon, Spray } from '@/components/ornaments'
+import { Flourish, Frieze, SocialIcon } from '@/components/ornaments'
 import { InlineEmailForm } from '@/components/ui/InlineEmailForm'
 import { Logo, Monogram } from './Logo'
 
 export function Footer({ s }: { s: SiteSetting }) {
   return (
     <footer className="footer on-dark">
-      <Spray kind="pavot" className="footer__spray footer__spray--l" />
-      <Spray kind="glycine" className="footer__spray footer__spray--r" flip />
+      <Frieze />
       <div className="footer__cta">
         <h2>Un costume en tête ?</h2>
         <Flourish />

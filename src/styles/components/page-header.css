@@ -1,5 +1,5 @@
 /* ——— en-tête de page ——— */
-.page > *:not(.corner) { position: relative; z-index: 2; }
+.page > * { position: relative; z-index: 2; }
 .page__head { text-align: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .page__head .flourish { margin: 1.2rem auto 0; }
 .page__head p { margin: 1.4rem auto 0; color: var(--ink-soft); }

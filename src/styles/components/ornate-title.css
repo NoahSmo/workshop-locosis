@@ -1,8 +1,8 @@
-/* titre encadré de volutes */
+/* titre encadré de filets */
 .title-orn { display: flex; align-items: center; justify-content: center; gap: 0.9rem; }
 .title-orn::before, .title-orn::after {
   content: ''; flex: none; width: 52px; height: 26px; background: no-repeat center / contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 26' fill='none' stroke='%2335553a' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M50 14C38 14 32 4 22 4 12 4 8 12 12 17s12 3 11-3-9-5-10-1'/%3E%3Cpath d='M30 9c4 6 10 8 16 6M4 22c4-4 10-5 14-3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 26'%3E%3Cpath d='M1 15C12 17 18 7 28 7C37 7 39 16 34 17C31 17 30 14 32 13' fill='none' stroke='%23a87a42' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M46 6c4 5 5 9 0 14-5-5-4-9 0-14z' fill='%23a87a42'/%3E%3C/svg%3E");
 }
 .title-orn::after { scale: -1 1; }
 .title-orn--small { font-size: var(--title-sm); justify-content: flex-start; margin-top: 1.8rem; }

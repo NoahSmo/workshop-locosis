@@ -4,9 +4,7 @@
 .skel { animation: skel-in 0.3s var(--ease-out) 0.15s both; }
 @keyframes skel-in { from { opacity: 0; } }
 .bone { display: block; width: var(--w, 100%); height: var(--h, 0.85em); border-radius: var(--radius); background: var(--tint); }
-.bone:is(.medallion, .detail__arch, .skel-card__img) { width: auto; height: auto; }
-.bone.medallion { border-radius: 50%; }
-.bone.detail__arch { border-radius: 999px 999px 0 0; }
+.bone--bay { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 0; mask: var(--shape-rim) center / 100% 100% no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
   .bone {
     background-image: linear-gradient(100deg, #0000 35%, var(--veil) 50%, #0000 65%);
@@ -30,5 +28,4 @@
 .skel-section + .skel-section { margin-top: 2.2rem; }
 .skel-field { display: grid; gap: 0.5rem; }
 .skel-card { container-type: inline-size; display: flex; flex-direction: column; }
-.skel-card__img { margin: 6px; aspect-ratio: 4 / 5; border-radius: calc(50cqi - 6px) calc(50cqi - 6px) 0 0; outline: 1px solid var(--line-soft); outline-offset: 5px; }
 .skel-card__body { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; padding: 1.3rem 0.4rem 0; }

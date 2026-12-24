@@ -47,6 +47,7 @@ export default async function Page() {
 
         <h2>Propriété intellectuelle</h2>
         <p>Les photographies, créations, dessins et le logo présentés sur ce site sont la propriété de {editor}. Toute reproduction sans autorisation est interdite.</p>
+        <p>Les illustrations botaniques font exception : elles viennent de <em>La plante et ses applications ornementales</em> (sous la direction d'Eugène Grasset, 1896), planches de Maurice Pillard Verneuil, domaine public.</p>
       </Prose>
     </Panel>
   )

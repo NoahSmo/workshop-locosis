@@ -1,12 +1,10 @@
 import type { ReactNode } from 'react'
-import { Flourish, Spray, sprayFor } from '@/components/ornaments'
+import { Bay, Flourish } from '@/components/ornaments'
 import type { MediaRef } from '@/lib/media'
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
 import { MediaImage } from './MediaImage'
 
 type Props = {
-  /** Choisit les fleurs : une même fiche garde toujours les siennes. */
-  slug: string | null | undefined
   title: string
   trail: Crumb[]
   image: MediaRef
@@ -17,18 +15,16 @@ type Props = {
   action: ReactNode
 }
 
-/** Fiche d'une pièce (réalisation ou costume à louer) : grande arche fleurie à gauche, texte à droite. */
-export function DetailLayout({ slug, title, trail, image, imageAlt, lede, children, action }: Props) {
+/** Fiche d'une pièce (réalisation ou costume à louer) : grande baie à gauche, texte à droite. */
+export function DetailLayout({ title, trail, image, imageAlt, lede, children, action }: Props) {
   return (
     <>
       <Breadcrumbs trail={trail} current={title} />
       <div className="detail">
         <div className="detail__visual">
-          <Spray kind={sprayFor(slug)} className="detail__spray detail__spray--l" />
-          <Spray kind={sprayFor(slug, 3)} className="detail__spray detail__spray--r" flip />
-          <div className="detail__arch">
+          <Bay>
             <MediaImage image={image} size="large" alt={imageAlt} sizes="(max-width:900px) 90vw, 520px" preload />
-          </div>
+          </Bay>
         </div>
         <div className="detail__text">
           <h1>{title}</h1>

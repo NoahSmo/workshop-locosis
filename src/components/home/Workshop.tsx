@@ -16,13 +16,13 @@ export function Workshop({ latest }: { latest: Project[] }) {
   return (
     <Panel className="split">
       <div>
-        <h2>Le travail d'atelier</h2>
+        <h2>Le travail d’atelier</h2>
         <p>Chaque pièce est pensée pour la personne qui la portera, coupée et cousue à la main.</p>
         <PromiseTags tags={PROMISES} />
       </div>
       <div>
         <div className="split__head">
-          <h2>Carnet d'atelier</h2>
+          <h2>Carnet d’atelier</h2>
           <CapsLink href="/realisations">Toutes les réalisations</CapsLink>
         </div>
         <p>Les dernières pièces sorties de l'atelier.</p>

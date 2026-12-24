@@ -1,5 +1,5 @@
 import { Panel } from '@/components/layout/Panel'
-import { Teardrop } from '@/components/ornaments'
+import { StainedGlass } from '@/components/ornaments'
 import { CapsLink } from '@/components/ui/Button'
 import { Steps } from '@/components/ui/Steps'
 
@@ -13,8 +13,8 @@ const STEPS = [
 /** Déroulé d'une commande. */
 export function Process() {
   return (
-    <Panel className="craft">
-      <Teardrop />
+    <Panel className="craft on-dark">
+      <StainedGlass />
       <div className="craft__body">
         <h2>Une commande, pas à pas</h2>
         <Steps steps={STEPS} />

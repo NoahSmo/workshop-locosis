@@ -1,45 +1,24 @@
 /* ——— structure ——— */
 .shell { position: relative; max-width: 1440px; margin-inline: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; min-height: 100dvh; }
-/* Une seule feuille encadrée porte tout le contenu : filet doré, second filet à 9px, angles ornés. */
+/* Une seule feuille porte tout le contenu : bord aux angles ronds, puis un filet en coup de fouet. */
 main {
   position: relative; flex: 1; display: flex; flex-direction: column; overflow: clip;
-  border-radius: 0;
+  border-radius: var(--curve);
   background: radial-gradient(ellipse 70% 40% at 50% 0%, var(--paper), transparent 70%), linear-gradient(var(--ivory), var(--ivory-mid) 60%, var(--ivory-shade));
   box-shadow: inset 0 0 0 1px var(--gold), var(--lift-sm);
 }
-main::before {
-  content: ''; position: absolute; inset: var(--inset); border: 1px solid var(--line); pointer-events: none;
-  -webkit-mask:
-    radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 0 / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 100% 0 / 51% 51% no-repeat,
-    radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 100% / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 100% 100% / 51% 51% no-repeat;
-          mask:
-    radial-gradient(circle at 0 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 0 / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 0, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 100% 0 / 51% 51% no-repeat,
-    radial-gradient(circle at 0 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 0 100% / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, #0000 var(--notch), #000 calc(var(--notch) + 0.5px)) 100% 100% / 51% 51% no-repeat;
-}
+main::before { content: ''; position: absolute; inset: var(--inset); border: var(--whip-size) solid transparent; border-image: var(--whip) 120 stretch; pointer-events: none; }
 
 .panel { position: relative; padding: var(--pad-y) var(--pad-x); overflow: clip; }
-/* Frise entre deux sections : filet fondu aux extrémités, volutes et losange au centre. */
+/* Frise entre deux sections : filet fondu aux extrémités, goutte au centre. */
 .panel + .panel::before {
   content: ''; position: absolute; top: 0; left: var(--pad-x); right: var(--pad-x); height: 26px; pointer-events: none;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' fill='none' stroke='%23a87a42' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M0 13h62M138 13h62M62 13c10 0 12-8 20-8s7 9 0 9-8-6-2-6M138 13c-10 0-12 8-20 8s-7-9 0-9 8 6 2 6'/%3E%3Cpath d='M100 4l9 9-9 9-9-9z' fill='%23a87a42' fill-opacity='0.3'/%3E%3Ccircle cx='100' cy='13' r='2' fill='%23a87a42' stroke='none'/%3E%3C/svg%3E") center / 200px 26px no-repeat,
-    linear-gradient(to right, transparent, var(--line) 40%) left center / calc(50% - 100px) 1px no-repeat,
-    linear-gradient(to left, transparent, var(--line) 40%) right center / calc(50% - 100px) 1px no-repeat;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' fill='none' stroke='%23a87a42' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M100 5c4 6 5 10 0 16-5-6-4-10 0-16z' fill='%23a87a42' stroke='none'/%3E%3C/svg%3E") center / 200px 26px no-repeat,
+    linear-gradient(to right, transparent, var(--line) 40%) left center / calc(50% - 14px) 1px no-repeat,
+    linear-gradient(to left, transparent, var(--line) 40%) right center / calc(50% - 14px) 1px no-repeat;
 }
-.panel--top { padding-top: calc(var(--header-h) + clamp(1rem, 3vw, 2.5rem)); }
-.corner { position: absolute; width: 120px; height: 120px; pointer-events: none; z-index: 1; overflow: visible; }
-.corner--tl { top: var(--inset); left: var(--inset); }
-.corner--tr { top: var(--inset); right: var(--inset); scale: -1 1; }
-.corner--bl { bottom: var(--inset); left: var(--inset); scale: 1 -1; }
-.corner--br { bottom: var(--inset); right: var(--inset); scale: -1 -1; }
-.o-rule { fill: none; stroke: var(--line); stroke-width: 1; }
+.panel--top { padding-top: calc(var(--header-h) + clamp(2rem, 3vw, 2.5rem)); }
 @media (max-width: 900px) {
   .shell { padding: 8px; gap: 10px; }
-  .panel { padding: 3.2rem 1.4rem; }
-  .panel--top { padding-top: 4.2rem; }
-  .corner { width: 82px; height: 82px; }
 }

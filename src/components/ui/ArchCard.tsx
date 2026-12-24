@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
+import { Bay } from '@/components/ornaments'
 import type { MediaRef } from '@/lib/media'
 import { MediaImage } from './MediaImage'
 
@@ -17,16 +18,16 @@ type Props = {
 }
 
 /**
- * Carte « vitrine » sans boîte : une fenêtre en plein cintre cernée d'un filet d'or décalé,
+ * Carte « vitrine » sans boîte : une baie sur papier peint,
  * puis titre et légende posés sur le papier. Toute la carte est le lien.
  */
 export function ArchCard({ href, title, image, caption, note, index = 0, level = 2 }: Props) {
   const Title = `h${level}` as const
   return (
     <Link href={href} className="arch-card" style={{ '--i': Math.min(index, 8) } as CSSProperties}>
-      <div className="arch-card__img">
+      <Bay className="arch-card__img">
         <MediaImage image={image} sizes="(max-width:600px) 45vw, (max-width:1080px) 340px, 320px" />
-      </div>
+      </Bay>
       <div className="arch-card__body">
         <Title className="arch-card__title">{title}</Title>
         {caption && <span className="arch-card__caption">{caption}</span>}
